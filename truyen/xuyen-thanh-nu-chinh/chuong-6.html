@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 6 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 6</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 6</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 6;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+“Mau vào kiểm tra Chân thị trước, những chuyện khác để sau.” Trưởng thôn liếc nhìn Mã thị đầy tức giận.
+
+Mã thị không chịu: “Tại sao không kiểm tra nhi tử của ta trước? Nhi tử của ta là người sống sờ sờ, trong của nàng còn chưa biết có sinh ra thành hình người đâu!”
+
+Trưởng thôn quay sang Lâm Thạch: “Từ bao giờ mà lời nói của nam nhân mà phụ nữ có thể cắt ngang vậy?”
+
+Mã thị định nói thêm gì đó nhưng bị Lâm Thạch trừng mắt làm im bặt, nhưng mụ vẫn hậm hực không thôi.
+
+Thầy thuốc vào trong phòng, Chân Nguyệt vẫn tiếp tục giả vờ: “Ôi trời ơi, bụng ta đau quá, nếu con ta có mệnh hệ gì, ta sẽ bắt nhi tử của Mã thị chôn cùng!”
+
+Bên ngoài, Mã thị nghe thấy liền hét lên: “Nàng ta nói cái gì vậy? Sao lại liên quan đến nhi tử của ta?”
+
+Bà Trương đứng xem nói: “Chân thị mong nhi tử này lâu rồi, nếu thật sự có chuyện gì, chậc chậc chậc, Mã thị à, thị nên cẩn thận mà canh chừng con trai thị đi.
+
+Chân thị có thể làm bất cứ điều gì đấy.”
+
+Bà Trương này cũng không thích Chân thị, nhưng bà ta cũng chẳng ưa gì Mã thị, bà ta cũng chỉ ăn ngay nói thật và chủ yếu là muốn xem náo nhiệt.
+
+—
+
+Nghe thấy vậy, Mã thị cũng có chút sợ hãi, vì mụ cảm thấy Chân thị thực sự có thể làm ra những chuyện đó.
+
+Bên trong, thầy thuốc đang bắt mạch cho Chân Nguyệt.
+
+Nàng nghiêng mặt, ôm bụng và vẫn tiếp tục kêu: “Đáng ghét Lâm Đại Hổ, còn nhỏ mà đã giở trò lưu manh, dám vén áo người nhà ta, lại còn định đâm vào bụng của ta.
+
+Nếu hài tử của ta có mệnh hệ gì, ta sẽ không tha cho nó.
+
+Đại phu, ông phải bảo vệ hài tử của ta cho tốt.”
+
+Lâm Đại Hổ chính là nhi tử của Mã thị.
+
+Kiều Trần thị đứng bên cạnh luôn theo dõi đại phu, sợ rằng ông sẽ nói ra điều gì đó không tốt như hài tử không giữ được.
+
+Còn Tiền thị thì lòng đầy mâu thuẫn.
+
+Một mặt lo lắng cho hài tử của Chân thị, nhưng cũng nghĩ rằng nếu hài tử không còn, thì Chân thị có thể sẽ bớt kiêu ngạo.
+
+Tuy nhiên, nàng ta cũng sợ rằng nếu chuyện đó xảy ra, Chân thị sẽ càng trở nên điên cuồng, nên cảm thấy rất bối rối.
+
+Đại phu bắt mạch một lúc rồi cuối cùng đứng dậy, lắc đầu.
+
+Nhìn thấy vậy, Kiều Trần thị lo lắng hài tử có thể không giữ được, chân tay lập tức mềm nhũn, suýt chút nữa thì ngã xuống đất.
+
+Tiền thị vội vàng đỡ lấy bà.
+
+Đại phu nói: “Không có gì nghiêm trọng, thai phụ nóng tính, lại bị hoảng sợ, cần phải nghỉ ngơi thật tốt.
+
+Cơn giận lớn có thể hại đến thân thể, nên nếu tức giận thì cứ bộc lộ ra, đừng giữ trong lòng.
+
+Ta sẽ kê cho các ngươi một đơn thuốc, uống vài ngày là ổn.”
+
+Kiều Trần thị thở phào nhẹ nhõm, “Làm ta sợ chết khiếp, còn tưởng rằng…!Phi phi phi, cảm ơn đại phu, ta sẽ đi lấy tiền ngay.”
+
+Kiều Trần thị nhanh chóng vào phòng lấy tiền, vừa ra ngoài, mọi người liền xúm lại hỏi: “Chân thị sao rồi? Không sao chứ?”
+
+Kiều Trần thị đáp: “Chỉ cần nghỉ ngơi tốt là được.” Rồi bà đi lấy tiền, để những người khác tiếp tục ở lại.
+
+Chỉ cần nghỉ ngơi tốt, điều đó có nghĩa là đứa bé không sao, mọi người lúc này mới thở phào nhẹ nhõm.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

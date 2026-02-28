@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truyện Đã Đánh Dấu - Đọc Truyện Chữ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="bookmarks.html" class="nav-link active">❤️ Đã Đánh Dấu</a></li>
+                <li><a href="index.html#feedback" class="nav-link">Góp Ý</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="section-title">
+                <h2>❤️ Truyện Đã Đánh Dấu</h2>
+                <p class="section-subtitle">Danh sách các truyện bạn đã lưu (<span id="bookmarkCount">0</span> truyện)</p>
+            </div>
+
+            <div id="emptyMessage" style="display: none; text-align: center; padding: 60px 20px;">
+                <div style="font-size: 4em; margin-bottom: 20px;">📚</div>
+                <h3 style="color: #aaa; margin-bottom: 10px;">Chưa có truyện nào được đánh dấu</h3>
+                <p style="color: #777;">Hãy vào trang chi tiết truyện và nhấn nút "Đánh Dấu" để lưu truyện yêu thích!</p>
+                <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #4caf50; color: white; text-decoration: none; border-radius: 6px;">← Về Trang Chủ</a>
+            </div>
+
+            <div class="story-grid" id="bookmarkedStories"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script>
+        // Load và hiển thị truyện đã đánh dấu
+        function loadBookmarkedStories() {
+            const bookmarks = getBookmarks();
+            const count = bookmarks.length;
+            
+            document.getElementById('bookmarkCount').textContent = count;
+            
+            if (count === 0) {
+                document.getElementById('emptyMessage').style.display = 'block';
+                document.getElementById('bookmarkedStories').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('emptyMessage').style.display = 'none';
+            document.getElementById('bookmarkedStories').style.display = 'grid';
+            
+            // Lấy thông tin truyện từ danh sách bookmarks
+            const bookmarkedStories = [];
+            bookmarks.forEach(id => {
+                const story = stories.find(s => s.id === id);
+                if (story) {
+                    bookmarkedStories.push(story);
+                }
+            });
+            
+            // Render
+            const container = document.getElementById('bookmarkedStories');
+            container.innerHTML = bookmarkedStories.map(story => `
+                <div class="story-card" onclick="goToStory(${story.id})">
+                    <div class="story-image">
+                        ${story.image 
+                            ? `<img src="${story.image}" alt="${story.title}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=font-size:3.5em;color:white>${story.title.charAt(0)}</div>';">` 
+                            : story.title.charAt(0)
+                        }
+                    </div>
+                    <div class="story-info">
+                        <div class="story-title">
+                            ${story.title}
+                            ${story.isHot ? '<span class="hot-badge">HOT</span>' : ''}
+                            <span style="color: #e91e63; margin-left: 5px;">❤️</span>
+                        </div>
+                        <div class="story-author">Tác giả: ${story.author}</div>
+                        <div class="story-desc">${story.desc}</div>
+                        <div class="story-meta">
+                            <span>👁️ ${story.views.toLocaleString()}</span>
+                            <span>📖 ${story.chapters} chương</span>
+                        </div>
+                        <button 
+                            class="btn-remove-bookmark" 
+                            onclick="event.stopPropagation(); removeAndRefresh(${story.id})"
+                            style="margin-top: 10px; padding: 6px 15px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;"
+                        >
+                            Xóa Đánh Dấu
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function removeAndRefresh(storyId) {
+            if (confirm('Bạn có chắc muốn xóa truyện này khỏi danh sách đánh dấu?')) {
+                removeBookmark(storyId);
+                showNotification('❌ Đã xóa khỏi danh sách đánh dấu!');
+                loadBookmarkedStories();
+            }
+        }
+        
+        window.onload = loadBookmarkedStories;
+    </script>
+</body>
+</html>

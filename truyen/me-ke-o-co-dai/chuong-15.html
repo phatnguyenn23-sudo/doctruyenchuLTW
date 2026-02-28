@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 15 - Mẹ Kế Ở Cổ Đại Làm Cá Mặn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=8">Mẹ Kế Ở Cổ Đại Làm Cá Mặn</a> / 
+                <span id="chapterBreadcrumb">Chương 15</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 15</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=8" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 8;
+        const chapterId = 15;
+        const storyFolder = "me-ke-o-co-dai";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Ôn Ngọc Uyển cười nói: "Thù Nhi, nhanh qua đây cảm ơn hai vi cữu mẫu."
+
+Lâm Thù Nhi nghe thấy nương gọi mình, bèn tuột khỏi vòng ôm của ngoại tổ mẫu, quy cũ hành lễ vãn bối với hai người Dương thị và Liễu thị, thanh âm non nớt nói: "Cảm ơn đại cữu mẫu, nhị cữu mẫu."
+
+Bọn nhi tử đã có lão phu nhân, công công, bà bà và trượng phu yêu thương, cho nên trong lòng Ôn Ngọc Uyển ít nhiều đều thiên vị nữ nhi hơn một chút.
+
+Ôn Ngọc Uyển ôn nhu nhìn nữ nhi hành lễ.
+
+Dương thị không có nữ nhi, thời khắc này nhìn thấy Lâm Thù Nhi ngoan ngoãn hơn mấy đứa nhi tử trong nhà nhiều cho nên trong mắt đều là yêu thích: "Khách khí cái gì, sau này có thích gì thì cứ nói với các cữu mẫu."
+
+Liễu thị ở bên cạnh gật đầu tán đồng.
+
+Tầng dưới cùng chính là lễ vật mà Ôn Uyển tặng, so sánh với món quà đầy dụng tâm của Thẩm thị, món đồ quý giá của Dương thị và Liễu thị thì lễ vật của Ôn Diệp rõ ràng đơn giản hơn nhiều lắm.
+
+Những lễ vật này chỉ từng đưa qua chỗ Thẩm thị, ở đây ngoài bà ấy ra thì những người khác sau khi thấy rõ rồi đều cảm thấy nghi ngờ.
+
+Mắt thấy là một số đồ vật làm từ gỗ, búp bê gỗ không lớn bằng lòng bàn tay, trên người mặc váy, còn có một số bàn ghế, dụng cụ làm bếp, tủ quần áo, giường gỗ nhỏ, vân vân.
+
+Ôn Ngọc Uyển mở đầu hỏi: "Tứ muội, đây là?"
+
+Mới đầu nhìn vào, nàng ấy còn tưởng rằng vị tứ muội này cố ý đưa một số đồ vật lai lịch bất minh đến, sau đó lập tức phản ứng lại ngay, chuyện này không có khả năng, mẫu thân sẽ không để tứ muội tùy ý hồ nháo.
+
+Những thứ này có thể ra khỏi Ôn phủ rồi đưa đến chỗ này của nàng ấy, điều đó chứng minh mẫu thân đã biết và đồng ý.
+
+Ôn Diệp giải thích: "Là một ít đồ chơi nhỏ do muội tự làm."
+
+Ít nhiều nhờ có vị đối tác kỳ ba ở đời trước, vì nắm bắt được đối phương, Ôn Diệp đã dày công học một phen nghề mộc.
+
+Không nghĩ tới đời này lại cân dùng đến.
+
+Vốn dĩ Ôn Diệp làm những món đồ này để chơi lúc nhàm chán, ai biết mới làm chưa được bao lâu thì đã bị Thẩm thị kéo đến Vĩnh Thành Bá phủ dự tiệc.
+
+Chỗ nàng chẳng có món đồ nào đáng giá để tặng cho người ta, tặng một bộ "chơi nhà chòi”" (/) làm từ gỗ như vậy rất vừa vặn.
+
+(/) chơi nhà chòi (过家家): đồ chơi mô phỏng cuộc sống gia đình dành cho trẻ em.
+
+Quan trọng nhất là tiết kiệm tiền.
+
+Dưới ánh mắt chăm chú của mọi người, Ôn Diệp lấy một búp bê gỗ từ trong hộp ra hí hoáy, làm cho nó một chốc thì ngồi trên ghế nhỏ, một chốc lại cầm cây bút dài bằng đốt ngón tay ngồi trước bàn sách, cứ như chỉ cần một trang giấy nữa thôi là có thể viết chữ vậy.
+
+Búp bê gỗ được mài đến bóng loáng, một gương mặt nhỏ được điêu khắc ngây thơ chất phác, con ngươi được to bằng thuốc màu trắng đen rõ ràng, cái miệng nhỏ xíu cũng được tô một lớp son môi nhàn nhạt.
+
+"Thật thú vị." Ôn Ngọc Uyển nhìn một hồi, sau khi nhận ra đó là cái gì thì nói một câu như vậy.
+
+Sau đó nhìn về phía nữ nhi trong lòng mẫu thân, ánh mắt sáng ngời, mắt nhìn chằm chằm vào con búp bê trong tay Ôn Diệp, rõ ràng là rất thích.
+
+Ôn Ngọc Uyển cười rộ lên, vị tứ muội này của nàng quả nhiên giống như mẫu thân đã nói, rất không giống người thường.
+
+Trước khi Ôn Ngọc Uyển xuất giá, quan hệ với các thứ muội trong nhà chỉ dừng lại ở mức bình thường, cộng thêm cách biệt bốn đến năm tuổi nên không có chơi chung với nhau.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

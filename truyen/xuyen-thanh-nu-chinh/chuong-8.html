@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 8 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 8</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 8</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 8;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Mọi người lần lượt rời khỏi nhà Kiều gia.
+
+Chân Nguyệt nằm nghỉ trên giường, Kiều Nhị và Tiền thị đi theo đại phu để lấy thuốc về, còn những người khác đứng trong phòng nhìn Chân Nguyệt.
+
+Chân Nguyệt bị cả nhà vây quanh, cảm thấy mình như con khỉ bị nhốt, nên bèn nói: “Ta không sao, mọi người ra ngoài đi, ta muốn nghỉ ngơi.”
+
+Kiều Trần thị dặn dò: “Được rồi, con nghỉ ngơi đi.
+
+Nhi tử, con phải chăm sóc thể tử cho tốt.” Bà nói với Kiều Triều.
+
+Kiều Triều đáp: “Nhi tử biết rồi.”
+
+“À, đúng rồi.” Chân Nguyệt bỗng nhiên lên tiếng, “May cho đứa bé cái quần đi! Kẻo ngày nào đó lại bị ai đó vén áo nữa, ta không sợ dùng ác ý phỏng đoán người khác, nếu gặp phải mấy kẻ lưu manh thật sự thì sẽ rất đáng sợ.
+
+Ngay cả những đứa trẻ nghịch ngợm cũng vô cùng đáng sợ.”
+
+Nghe vậy, mọi người ngạc nhiên: Chân thị từ khi nào mà lại hào phóng thế?
+
+Trước đây nàng luôn coi ba nữ hài trong nhà là “đồ mất tiền,” giờ lại đòi may quần cho chúng? Điều đó vốn không thể nào, vì trước đây nàng còn giữ vải để dành cho nhi tử trong bụng cơ mà.
+
+Thấy mọi người nhìn mình kỳ lạ, Chân thị nói: “Làm gì đấy? Mau ra ngoài đi!” Ánh mắt gì thế? Đại phu đã nói ta muốn làm gì thì cứ làm, không cần nhẫn nhịn nữa, nên ta cũng chẳng cần kiềm chế, muốn làm gì thì làm thôi.
+
+Ta không muốn chết thêm một lần nào nữa.
+
+Sau đó, trong phòng chỉ còn lại Kiều Triều và Chân Nguyệt.
+
+Chân Nguyệt nhìn kỹ người trượng phu trong thân xác này, nhận ra hắn trông khá ưa nhìn, với bộ quần áo đơn giản.
+
+Có lẽ do làm nhiều việc nặng nên thân hình hắn rất khỏe mạnh, vòng eo săn chắc.
+
+Người này không phải là kiểu thật thà, nhút nhát sao? Sao lại đứng thẳng lưng như vậy? Không phải đáng lẽ người này phải có vẻ gì đó khép nép, rụt rè hơn sao?
+
+—
+
+Sau khi đánh giá xong Kiều Triều, Chân Nguyệt cũng nhận ra rằng Kiều Triều đang lặng lẽ đánh giá lại mình.
+
+Trong trí nhớ của thân thể này, thê tử của hắn là một nông phụ thô lỗ và vô lễ, không biết một chữ, lại thường xuyên cãi nhau với Mã thị nhà bên cạnh.
+
+Ngoài Mã thị, còn có nhiều phụ nữ khác trong thôn cũng từng đối đầu với Chân thị.
+
+Trong nhà, Chân thị là người nói một không hai, thường xuyên mắng chửi người khác.
+
+Không chỉ Kiều Triều, mà tất cả các thành viên khác trong gia đình đều từng bị nàng mắng mỏ.
+
+Nàng thường chê bai mọi người chỉ biết ăn mà không biết làm, không có tài cán gì.
+
+Ba nữ hài trong nhà ngày nào cũng bị nàng mắng là “đồ vô dụng”.
+
+Tuy nhiên, sau chuyện vừa rồi, Kiều Triều cảm thấy người phụ nữ trước mặt mình có chút khác biệt so với trong trí nhớ.
+
+Hắn không hiểu vì sao mình lại trọng sinh vào thân thể này, hơn nữa triều đại Đại Chu này trong ký ức của hắn cũng chưa từng tồn tại.
+
+Thân thể này thì không biết chữ, cũng chẳng hiểu gì về tình hình thế sự.
+
+Cuộc sống hàng ngày chỉ quanh quẩn với việc làm ruộng, ăn cơm, hoặc đi huyện thành làm việc vặt.
+
+Hắn muốn tìm hiểu thêm thông tin hữu ích nhưng chẳng có gì.
+
+Nguyên chủ của thân thể này vốn đang khiêng đồ, nhưng lại không may dẫm phải một hòn đá và ngã đập đầu, sau đó hắn tỉnh lại trong thân thể này, và người đầu tiên hắn nhìn thấy là Kiều Tùng cùng thôn.
+
+Sau đó, hắn tiếp tục hoàn thành công việc của mình, trong nửa tháng kiếm được 150 văn tiền, sau khi trừ chi phí ăn uống, chỉ còn lại 100 văn.
+
+Hắn cùng Kiều Tùng trở về nhà, vừa đến cửa thì nhìn thấy Chân thị đang bị đánh.
+
+Không suy nghĩ nhiều, hắn lập tức xông lên cứu nàng.
+
+May mắn là hắn đã xông lên, vì giờ đây hắn đã chiếm thân thể này, vợ và con của nguyên chủ, hắn vẫn muốn bảo vệ tốt họ, chỉ là bảo vệ mà thôi, còn những việc khác thì không cần để tâm.
+
+Sau khi đánh giá đối phương, cả hai không nói gì thêm.
+
+Sau những chuyện vừa rồi, Chân Nguyệt cũng mệt mỏi, chẳng bao lâu liền thiếp đi.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

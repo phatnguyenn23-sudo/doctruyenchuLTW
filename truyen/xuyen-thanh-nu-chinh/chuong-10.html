@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 10 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 10</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 10</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 10;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Khi đồ ăn đã gần xong, các nam nhân trong nhà cũng trở về.
+
+Trước đó, vì Chân Nguyệt xảy ra chuyện nên họ đều sốt ruột quay về, công việc ngoài ruộng còn chưa làm xong, công cụ thì vẫn để ngoài đồng.
+
+Sau đó, họ trở lại ruộng để hoàn thành công việc còn dang dở và mang công cụ về nhà.
+
+Tuy nhiên, trong lúc đó đã xảy ra một sự việc.
+
+Kiều Triều cùng Kiều Đại Sơn, Kiều Nhị, và Kiều Tam ra ruộng làm việc, chẳng bao lâu thì gặp lại người của Lâm gia.
+
+Lâm Thạch tiến đến chỗ Kiều Triều, nắm lấy cổ áo hắn và kéo sang một bên: “Nhà ta phải trả sáu văn tiền cho thầy thuốc.”
+
+Kiều Triều đẩy tay hắn ra: “Chuyện đó liên quan gì đến ta?”
+
+Lâm Thạch trợn mắt: “Ngươi phải trả cho ta sáu văn tiền đó! Là ngươi đã đánh vợ ta.”
+
+Kiều Triều nói: “Vậy nhà ta cũng phải trả mười mấy văn tiền cho thuốc men của vợ ta, ngươi định trả mười mấy văn đó cho ta à? Hơn nữa, thôn trưởng đã ra phán quyết, ngươi giờ tìm ta đòi tiền là có ý gì?”
+
+Lâm Thạch nắm chặt tay: “Ngươi có trả không?”
+
+Kiều Triều lạnh lùng nhìn hắn: “Không trả.” Tên điêu dân này! Còn dám uy hiếp ta sao?
+
+Lâm Thạch đe dọa: “Kiều Đại, nếu ngươi không trả, thì đất nhà ngươi sẽ phải nhường lại cho nhà ta!”
+
+Ánh mắt Kiều Triều trở nên lạnh lẽo, hắn liền túm lấy Lâm Thạch và nhấc bổng lên: “Ngươi dám thử xem?”
+
+Lâm Thạch vùng vẫy, nhưng không thể thoát ra: “Kiều Đại, ngươi dám đánh ta sao?”
+
+Kiều Triều đáp: “Có gì mà không dám?” Hắn ném Lâm Thạch xuống đất, rồi khi mọi người còn chưa kịp phản ứng, hắn đã dùng chân giẫm lên đầu Lâm Thạch.
+
+Lâm Thạch kêu thảm thiết: “Kiều Đại! Ngươi thật sự dám sao? Ngươi không sợ à?”
+
+Kiều Triều bình thản nói: “Sợ gì chứ? Sợ ngươi, cái kẻ nhát gan này sao?”
+
+Lúc này, cha của Lâm Thạch là Lâm Thủy đi tới, hét lên: “Kiều Đại! Ngươi làm gì vậy? Sao ngươi dám đánh nhi tử của ta!”
+
+Lâm Thủy quay sang Kiều Đại Sơn: “Kiều Đại Sơn, ngươi nhìn xem nhi tử của ông kìa!”
+
+Kiều Triều liếc nhìn Lâm Thủy: “Nếu ông dám tiến tới, ta sẽ đánh cả ông luôn!”
+
+Lâm Thủy dọa dẫm: “Ta sẽ đi báo với trưởng thôn!”
+
+Kiều Triều nói: “Vậy ông đi đi! Để thôn trưởng thấy có kẻ không hài lòng với phán quyết của ông ấy, còn định chiếm đất nhà ta.” Kiều Triều lại dẫm lên tay Lâm Thạch, khiến hắn la lên lần nữa.
+
+Sau đó, Kiều Triều mới buông tha cho hắn: “Về sau đừng hòng tìm người nhà ta gây phiền toái, nếu không, mỗi lần gặp ngươi ta sẽ đánh ngươi một trận!”
+
+Kiều Triều nhớ lại, nguyên thân của hắn thường xuyên bị kẻ này uy hiếp.
+
+Nguyên thân quả thật nhút nhát, dù rõ ràng cao lớn hơn Lâm Thạch nhiều, nhưng lại chẳng dám phản kháng.
+
+Kiều Triều trở về chỗ Kiều Đại Sơn và Kiều Nhị, nói: “Đi thôi, tiếp tục làm việc.”
+Kiều Đại Sơn có chút lo lắng, “Lão đại, còn chuyện Lâm gia…”
+Kiều Triều nói: “Nếu sau này bọn họ dám bắt nạt các ngươi, thì cứ đánh trả lại.
+
+Chúng ta không làm gì sai, sao lại phải để họ ức hiếp?” Kiều Triều nhìn sang Kiều Nhị và Kiều Tam, nói: “Các đệ cũng vậy, đừng tỏ ra yếu đuối như con tôm, Kiều gia chúng ta không nợ nần gì họ.”
+Kiều Nhị lúc nãy thật sự cũng rất sợ, khi thấy Kiều Triều bị Lâm Thạch lôi đi, hắn không dám lên tiếng.
+
+Nhưng khi thấy đại ca đánh Lâm Thạch đến kêu la thảm thiết, hắn lại cảm thấy rất hả hê.
+Kiều Tam cũng nhìn Kiều Triều với vẻ mặt ngưỡng mộ: “Đại ca, huynh thật lợi hại.” Rõ ràng trước đây đại ca rất sợ Lâm Thạch.
+Kiều Triều nói: “Làm việc đi.” Tính cách của gia đình này đã cố định rồi, nếu muốn thay đổi cũng không phải là chuyện một sớm một chiều.
+Bên kia, Lâm Thạch được Lâm Thủy đỡ lên, Lâm Thạch ngạc nhiên: “Kiều Đại từ khi nào lại lợi hại như vậy?”
+Lâm Thủy nói: “Không biết, con gây sự với hắn làm gì?”
+Lâm Thạch đáp: “Tiểu Hổ và Mã thị phải trả sáu văn tiền cho thầy thuốc, con muốn hắn bồi thường.”
+Lâm Thủy thở dài: “Được rồi, trưởng thôn đã nói vậy, nếu họ báo cáo với trưởng thôn thì sao? Dù gì trưởng thôn cũng họ Kiều!”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

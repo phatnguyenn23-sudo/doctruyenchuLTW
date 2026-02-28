@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 10 - Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=11">Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</a> / 
+                <span id="chapterBreadcrumb">Chương 10</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 10</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=11" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 11;
+        const chapterId = 10;
+        const storyFolder = "ta-dua-vao-y-thuat";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Đại trưởng lão: “!!!”
+Thẩm Dao Chu lập tức quyết định: “Lục thúc, sau này xin chỉ giáo thêm.”
+
+Ôi xin lỗi thầy, là hắn cho ta quá nhiều!
+
+Lý thị trơ mắt nhìn hai vị đại lão tranh giành trước mặt Thẩm Dao Chu, ghen tị đến nỗi mắt muốn nhỏ máu.
+
+Nàng ta nằm mơ cũng muốn quay lại nội viện làm thiếu phu nhân nhị phòng, nhưng lại không thể thực hiện được, Thẩm Dao Chu dựa vào đâu!
+
+Nàng ta không biết vừa rồi bên trong đã xảy ra chuyện gì, chẳng lẽ đúng như Thẩm Dao Chu nói, nàng là y tu, có thể chữa khỏi cho lục công tử? Nếu không thì làm sao giải thích được hai vị đại lão lại coi trọng như vậy, không, thái độ này có thể nói là nịnh nọt rồi.
+
+Nghĩ đến đây, sắc mặt Lý thị trắng bệch.
+
+Trước kia nàng ta thấy Thẩm Dao Chu tu vi thấp, không có tác dụng gì nên đối xử với nàng rất tệ, dạo trước còn cùng trượng phu lén lút bán nàng cho người khác làm lô đỉnh.
+
+Bây giờ nàng đang có uy thế, sao có thể tha cho mình.
+
+Lý thị càng nghĩ càng sợ, cuối cùng cắn răng quyết định ra tay trước, nàng ta hét lớn: “Đó không phải Dao Chu nhà ta, là yêu quái đoạt xá!”
+
+Hiện trường lập tức im phăng phắc.
+
+Thẩm Dao Chu dừng động tác ăn, nàng không đi tìm Lý thị gây phiền phức, tự Lý thị lại đưa tới tận cửa.
+
+Thẩm Túy An nheo mắt: “Đây là ai?”
+
+Thẩm Dao Chu: “Đại tẩu của ta.”
+
+Sau đó Lý thị bị đưa vào Trừng Giới Đường.
+
+Lý thị tức giận liếc nhìn Thẩm Dao Chu, run rẩy nói: “Dao Chu tính tình nhu nhược, ngày thường ngay cả nói chuyện lớn tiếng với người khác cũng không dám, hơn nữa nàng sinh ra ngũ linh căn, đến nay vẫn chưa thể đột phá luyện khí tầng hai, những người hàng xóm của chúng ta đều có thể chứng minh.”
+
+Đại trưởng lão phái người đi hỏi, người ở An Nghi Hạng cũng chứng minh lời của Lý thị.
+
+Lý thị vì thế càng thêm tự tin, tiếp tục nói: “Vài ngày trước nàng đột nhiên thay đổi tính tình, so với trước kia giống như biến thành một người khác, còn biết những thứ thần thần quỷ quỷ này, nhất định là bị yêu ma quỷ quái nào đó đoạt xá, đáng thương cho cô em chồng của ta, mới vừa cập kê đang độ tuổi thanh xuân, vậy mà lại mất mạng! “
+
+Nàng ta khóc lóc kể lể, diễn xuất rất tốt, cộng thêm việc Thẩm Dao Chu làm quá mức kinh thiên động địa, không ít người tin lời nàng ta, nghi ngờ nhìn Thẩm Dao Chu.
+
+Nhưng Thẩm Dao Chu lại rất bình tĩnh: “Ngày thường ngươi ra oai với ta, không đánh thì mắng, nếu ta không giả vờ nhu nhược một chút, còn có thể sống đến bây giờ sao?”
+
+Lý thị hoảng loạn: “Ngươi nói bậy.”
+
+Thẩm Dao Chu cười: “Có nói bậy hay không, mời đại trưởng lão hỏi những người hàng xóm xung quanh là biết.”
+
+Những lời này không cần hỏi, đã có phụ nhân từ lâu không ưa Lý thị nói ra những việc làm xấu xa của nàng ta, thay Thẩm Dao Chu chứng minh.
+
+Thẩm Dao Chu không đợi Lý thị phản bác, lại tiếp tục nói: “Ngươi nói ta thay đổi tính tình? Đúng vậy, bất kỳ ai biết được ca ca và đại tẩu của mình bán mình làm lô đỉnh cũng không thể nhẫn nhịn được nữa.”
+
+Lời này vừa nói ra, hiện trường đã một mảnh xôn xao.
+
+Lý thị vội vàng giải thích: “Không phải, ngươi vu khống ta!”
+
+Thẩm Dao Chu cười nhẹ: “Vậy ngươi giải thích xem, tu vi của ngươi bình thường, lại không cần ra ngoài lịch luyện, theo lý mà nói sẽ không có nhiều tài nguyên, sao lại tích tụ được nhiều đan độc như vậy?”
+
+Mặt Lý thị lập tức trắng bệch, môi mấp máy nhưng lại không thể nói nên lời.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

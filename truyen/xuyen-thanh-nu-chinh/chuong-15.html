@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 15 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 15</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 15</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 15;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Chân Nguyệt nói: “Leo lên cây hái vài quả rồi ném xuống, Tiểu Thảo và Tiểu Niên các con ở dưới hứng.”
+
+“Vâng.”
+
+Chân Nguyệt giúp Tiểu Hoa leo lên cây. Cái cây này thật ra không cao lắm, chỉ là thân hình Chân Nguyệt hơi nặng nề. Nếu không mang thai, thì nàng chỉ cần nhảy lên là có thể hái được quả, nhưng hiện tại, ngay cả nhảy lên cũng khó khăn.
+
+Tiểu Hoa leo lên cây rất nhanh, chỉ một lát đã làm cành cây trĩu xuống một chút. Chân Nguyệt nói: “Ép cành cây xuống thêm chút nữa.”
+
+Tiểu Hoa liền dùng sức, Chân Nguyệt chỉ cần nhón chân là đã nắm được cành cây và nhanh chóng hái mấy quả.
+
+Tiểu Hoa tiếp tục hái thêm vài quả nữa, một lát sau Chân Nguyệt bảo nàng xuống. Khi Tiểu Hoa xuống đến nơi, Chân Nguyệt duỗi tay đỡ nàng.
+
+Sau đó, Tiểu Hoa và hai đứa trẻ nữa tiếp tục đào thêm rau dại, trong khi Chân Nguyệt cảm thấy hơi mệt liền dựa vào gốc cây nghỉ ngơi.
+
+Đột nhiên, nàng nghe thấy tiếng động trong bụi cỏ. Một con gà rừng từ đó bay ra.
+
+Chân Nguyệt nhanh chóng di chuyển, tay cầm gậy quăng mạnh, đánh trúng đầu con gà rừng!
+
+“Bịch” một tiếng, con gà rừng ngã xuống đất.
+
+Chân Nguyệt nhìn tay mình, không ngờ mình lại ném chính xác như vậy. Bên kia, Tiểu Hoa và hai đứa trẻ đều sững sờ, rồi reo lên: “Mợ cả / Đại bá mẫu thật là lợi hại!”
+
+Chân Nguyệt hất cằm, “Khụ khụ, đi trói chân con gà rừng lại và bỏ vào rổ.”
+
+“Vâng!” Tiểu Hoa nhanh chóng lấy cỏ dại để trói chân con gà rừng lại và bỏ vào rổ.
+
+Không bắt thêm được con gà rừng nào nữa, nhưng Kiều Triều cũng vừa từ trong núi đi ra, tay cầm một con thỏ và một con heo con.
+
+“Heo con? Làm sao mà có?” Chân Nguyệt nhìn quanh, nếu có heo con thì chắc chắn heo mẹ cũng ở gần đây, mà heo mẹ trong cơn giận dữ thì thật đáng sợ.
+
+Chân Nguyệt có cảm giác muốn bỏ chạy.
+
+Kiều Triều nói: “Chắc nó bị lạc, nhưng để đề phòng bất trắc, chúng ta nên về trước.” Ban đầu hắn định tiếp tục đi sâu vào rừng, nhưng khi bắt được con heo con này, hắn quyết định quay lại trước.
+
+Chân Nguyệt nói: “Vậy chúng ta về thôi. Tiểu Hoa, Tiểu Thảo, Tiểu Niên, chúng ta đi nào.”
+
+“Vâng!”
+
+Kiều Triều bước tới nhận lấy rổ, bỗng phát hiện trong rổ còn có một con gà rừng? Hắn liếc nhìn Chân Nguyệt, nhưng nghĩ rằng đây không phải lúc để hỏi, nên không nói gì và tiếp tục xuống núi.
+
+Khi họ gần đến đường lớn, Chân Nguyệt bảo Kiều Triều đặt cỏ dại lên trên rổ, che phủ đồ ở trong rổ. Kiều Triều hiểu ý liền làm theo.
+
+Trên đường trở về, Tiểu Hoa và hai đứa trẻ rất vui vẻ vì hôm nay mợ cả và đại cữu cữu bắt được nhiều thứ tốt.
+
+Trên đường lớn, họ gặp một vài người vừa làm đồng về. Có người chỉ chào hỏi qua loa rồi đi tiếp, nhưng cũng có người nhìn thấy con heo con trong tay Kiều Triều thì rất ngạc nhiên, dừng lại muốn xem rổ của họ chứa gì.
+
+“Ai da! Con heo con này trông thật khỏe mạnh, làm sao mà bắt được vậy?” Bà Chu vốn đang mang nước về cho người nhà, không ngờ trên đường lại thấy Kiều Triều cầm con heo con. Nhà bà cũng đang muốn mua một con heo con để nuôi, nhưng chưa tích đủ tiền.
+
+Bà ta tiến tới, định ôm lấy con heo con trong tay Kiều Triều, nhưng hắn lập tức xoay người, nói: “Bà làm gì vậy?”
+
+Chân Nguyệt đứng chắn trước mặt Kiều Triều, nói: “Bà muốn gì, bà Chu? Muốn cướp heo con nhà ta sao?” Trong trí nhớ của Chân Nguyệt, bà Chu này là người rất thích chiếm đồ của người khác, đã lấy đồ của ai thì khó lòng mà trả lại.
+
+Mặt bà Chu lập tức xụ xuống, “Chân thị, sao ngươi lại keo kiệt như vậy? Ta chỉ muốn sờ thử con heo con thôi, có gì mà ngại?”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

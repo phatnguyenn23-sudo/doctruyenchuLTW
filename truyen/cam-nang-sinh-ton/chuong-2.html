@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 2 - Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=6">Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</a> / 
+                <span id="chapterBreadcrumb">Chương 2</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 2</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=6" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 6;
+        const chapterId = 2;
+        const storyFolder = "cam-nang-sinh-ton";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Nhìn khuôn mặt trang điểm dày cộp như đeo mặt nạ của Khương Thư Yểu, Tạ Tuân khẽ nhíu mày, trên mặt lộ rõ vẻ chán ghét không che giấu.
+
+Hắn mới về kinh không lâu đã nghe tiếng xấu của Khương Thư Yểu, không ngờ có ngày mình lại bị nữ nhân này bám lấy, buộc phải cưới nàng làm vợ.
+
+Lời đồn không thể tin hết, nhưng nghĩ lại ngày hôm đó sau khi rơi xuống nước nàng liền bám chặt lấy hắn, lên bờ còn không biết xấu hổ mà hét lên mình đã mất trong trắng, như vậy có thể thấy rõ phẩm hạnh của nàng.
+
+Hắn toát ra khí lạnh, không khí trong phòng bỗng trở nên cứng ngắc.
+
+Các nghi thức tiếp theo diễn ra rất qua loa, sau khi uống rượu giao bôi, bà mối bưng đĩa lên, đút bánh trôi cho Khương Thư Yểu ăn.
+
+Thông thường, tân nương chỉ cắn một miếng tượng trưng, chờ bà mối hỏi “Có sinh không?”, sẽ cúi đầu e thẹn đáp “Sinh”.
+
+Còn Khương Thư Yểu từ sáng đến giờ chưa ăn gì, nào biết điều này, nàng ăn một hơi hết sạch, nhai một chút, suýt nữa thì buồn nôn mà phun ra.
+
+Bà mối sững sờ, lắp bắp hỏi: “Có, có sinh không?”
+
+Khương Thư Yểu vừa mới khỏi đau họng, ăn đồ không nhai kỹ nuốt vào sẽ đau, nàng ngượng ngùng phồng má, nuốt không được mà nhổ cũng không xong, mặt nhăn nhó: “Chưa chín hẳn.”
+
+*”Sinh” và “Chín” đồng âm “Sheng”
+
+Tạ Tuân ngồi bên cạnh nàng, sự chán ghét đã lên đến đỉnh điểm.
+
+Hắn từng trải qua muôn vàn cảnh đời khi du ngoạn bên ngoài, cũng từng nghĩ về hình dáng người vợ tương lai, có thể là dịu dàng hiền thục, hoặc là đoan trang đại khí, nhưng hắn chưa từng nghĩ mình sẽ cưới một người như thế này về nhà.
+
+Sau khi bà mối hát xong bài hát chúc phúc, Tạ Tuân lập tức ra khỏi phòng không quay đầu lại, ngoại trừ cái liếc mắt khi vén khăn voan, hắn không hề ban cho Khương Thư Yểu thêm một ánh nhìn nào.
+
+Những phụ nhân trong phòng nhìn nhau, không ai nói một lời chúc phúc nào, đồng loạt im lặng rời khỏi phòng.
+
+Sáng hôm sau, cả phủ đều biết đêm tân hôn Tam gia đã ngủ ở thư phòng.
+
+Mọi người đều đang chờ xem trò cười của Khương Thư Yểu, nhưng bản thân Khương Thư Yểu đang ở trung tâm của những lời đàm tiếu, lại không hề đáng thương như họ tưởng tượng.
+
+Sau khi ngủ một giấc thoải mái, các nha hoàn đến hầu hạ nàng chải tóc trang điểm.
+
+Nguyên chủ có một khuôn mặt rất tươi sáng xinh đẹp, nhưng vẻ đẹp này lại không được ưa chuộng trong thời đại này, người ta nói xấu nàng đều mắng là “mặt hồ ly tinh”.
+
+Nam nhân lấy vợ đều muốn cưới người hiền thục dịu dàng hoặc đoan trang đại khí, chỉ khi nạp thiếp mới cố ý chọn những nữ nhân có nhan sắc rực rỡ.
+
+Tương Dương Bá phu nhân cả đời ghét nhất đám thiếp xinh đẹp yêu kiều trong phòng của Tương Dương Bá, nên khi nhìn thấy dung mạo xinh đẹp của con gái mình thì tức giận vô cùng, cố tình hướng nguyên chủ theo phong cách yếu đuối mong manh.
+
+Nguyên chủ suốt ngày bị mẹ ruột bỏ đói, chỉ để hướng đến vẻ ngoài yếu ớt không chịu nổi gió, thân hình vốn đầy đặn bị ép thành gầy gò như con khỉ ốm.
+
+Đôi lông mày lá liễu của nàng bị cạo đi hơn nửa, vẽ thành đôi mày mảnh dẹt, mỗi khi nhíu mày lại thành hình bát ngược. Hằng ngày nàng phải đắp phấn dày để che đi làn da hồng hào đầy sức sống, thêm vào đó là bộ y phục màu nhạt, phong cách không ăn nhập gì với nhau, trông rất buồn cười.
+
+Khương Thư Yểu ngăn nha hoàn đang thoa phấn cho mình, tự mình trang điểm, vẽ đôi lông mày đã khó khăn lắm mới nuôi lại được thành đôi mày kiếm đầy khí thế. Khuôn mặt vốn đã kiều diễm nay lại thêm vài phần anh khí, trung hòa cảm giác sắc sảo yêu mị do khuôn mặt gầy gò mang lại.
+
+Hina
+
+Sau đó thoa thêm chút son môi, lớp trang điểm hôm nay đã hoàn thành.
+
+Khương Thư Yểu hài lòng nhìn mình trong gương đồng, thoát khỏi móng vuốt của Tương Dương Bá phu nhân, cuối cùng nàng cũng có thể tự do theo đuổi cái đẹp của mình. Nghĩ đến những ngày tháng sau này không ai quản, muốn ăn bao nhiêu cũng được, nàng không khỏi lộ ra vài phần vui mừng trên mặt.
+
+Nguyên chủ là người có nóng tính, các nha hoàn bên cạnh nàng ai cũng nhút nhát, dù hôm nay là ngày đầu tiên sau khi thành hôn, cũng không dám gọi nàng dậy sớm.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

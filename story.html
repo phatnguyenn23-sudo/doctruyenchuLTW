@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Truyện - Đọc Truyện Chữ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="index.html">Trang chủ</a> / <span id="storyBreadcrumb">Tên truyện</span>
+            </div>
+
+            <div class="story-detail">
+                <div class="story-detail-header">
+                    <div class="story-detail-cover">
+                        <div class="story-detail-image" id="storyCover">V</div>
+                    </div>
+                    <div class="story-detail-info">
+                        <h1 class="story-detail-title" id="storyTitle">Tên Truyện</h1>
+                        <div class="story-detail-meta">
+                            <p><strong>Tác giả:</strong> <span id="storyAuthor">Tác giả</span></p>
+                            <p><strong>Thể loại:</strong> <span id="storyCategory">Thể loại</span></p>
+                            <p><strong>Trạng thái:</strong> <span class="status-ongoing">Đang cập nhật</span></p>
+                            <p><strong>Lượt xem:</strong> <span id="storyViews">0</span></p>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn-primary" onclick="readStory()">Đọc Truyện</button>
+                            <button class="btn-secondary" id="bookmarkBtn" onclick="handleBookmarkClick(storyId, this)">🤍 Đánh Dấu</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-description">
+                    <h3>Giới Thiệu</h3>
+                    <p id="storyDescription">Mô tả truyện...</p>
+                </div>
+
+                <div class="chapter-list">
+                    <h3>Danh Sách Chương</h3>
+                    <div class="chapter-sort">
+                        <button class="btn-sort active" onclick="sortChapters('asc')">↑ Cũ nhất</button>
+                        <button class="btn-sort" onclick="sortChapters('desc')">↓ Mới nhất</button>
+                    </div>
+                    <div class="chapters" id="chapterList"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="data/storyData.js"></script>
+    <script src="js/story-mapping.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const storyId = parseInt(urlParams.get('id')) || 1;
+        let currentSortOrder = 'asc';
+
+        function loadStoryInfo() {
+            const story = storyData[storyId];
+            
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.title = story.title + ' - Đọc Truyện Chữ';
+            document.getElementById('storyTitle').textContent = story.title;
+            document.getElementById('storyBreadcrumb').textContent = story.title;
+            document.getElementById('storyAuthor').textContent = story.author;
+            document.getElementById('storyCategory').textContent = story.category;
+            document.getElementById('storyViews').textContent = story.views;
+            document.getElementById('storyDescription').textContent = story.description;
+            
+            const coverEl = document.getElementById('storyCover');
+            if (story.image) {
+                const imagePath = story.image.replace('../', '');
+                coverEl.innerHTML = '<img src="' + imagePath + '" alt="' + story.title + '" onerror="this.style.display=\'none\'; this.parentElement.textContent=\'' + story.title.charAt(0) + '\';">';
+            } else {
+                coverEl.textContent = story.cover;
+            }
+
+            loadChapters(story.chapters);
+            
+            const bookmarkBtn = document.getElementById('bookmarkBtn');
+            if (bookmarkBtn && typeof updateBookmarkButton !== 'undefined') {
+                updateBookmarkButton(storyId, bookmarkBtn);
+            }
+        }
+
+        function loadChapters(chapters) {
+            const chapterList = document.getElementById('chapterList');
+            const storyFolder = storyFolderMap[storyId];
+            
+            chapterList.innerHTML = chapters.map(chapter => 
+                '<a href="truyen/' + storyFolder + '/chuong-' + chapter.id + '.html" class="chapter-item">' +
+                '<span class="chapter-title">' + chapter.title + '</span>' +
+                '<span class="chapter-date">' + chapter.date + '</span>' +
+                '</a>'
+            ).join('');
+        }
+
+        function sortChapters(order) {
+            if (order === currentSortOrder) return;
+            currentSortOrder = order;
+            document.querySelectorAll('.btn-sort').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const chapterList = document.getElementById('chapterList');
+            const chapters = Array.from(chapterList.querySelectorAll('.chapter-item'));
+            chapters.reverse();
+            chapterList.innerHTML = '';
+            chapters.forEach(chapter => chapterList.appendChild(chapter));
+        }
+
+        function readStory() {
+            const storyFolder = storyFolderMap[storyId];
+            window.location.href = 'truyen/' + storyFolder + '/chuong-1.html';
+        }
+
+        window.onload = loadStoryInfo;
+    </script>
+</body>
+</html>

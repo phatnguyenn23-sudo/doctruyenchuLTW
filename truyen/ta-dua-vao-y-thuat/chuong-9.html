@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 9 - Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=11">Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</a> / 
+                <span id="chapterBreadcrumb">Chương 9</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 9</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=11" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 11;
+        const chapterId = 9;
+        const storyFolder = "ta-dua-vao-y-thuat";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Nhưng trong mắt Thẩm Túy An, lại thấy nha đầu này nhớ thù, cố ý nói như vậy.
+Hắn muốn nói gì đó nhưng nhìn thấy băng gạc trên cổ Thẩm Dao Chu, lại chỉ có thể im lặng ngậm miệng.
+
+Bên cạnh, đại trưởng lão vẫn đang rình rập, nếu Thẩm Dao Chu tức giận thật sự không chữa nữa, chẳng phải là tiện cho ông ta sao?
+
+Thẩm Dao Chu ôm bụng: “Mọi người có thể đợi một lát được không, ta muốn ăn gì đó trước.”
+
+Nàng vốn đã chưa ăn gì, lại còn liên tiếp làm hai ca phẫu thuật, may mà thể chất của tu sĩ tốt, nếu không thì nàng đã ngất trên bàn phẫu thuật từ lâu rồi.
+
+Thẩm Túy An thấy vậy, vội gọi thị vệ của mình: “An Thành, đi lấy linh quả trong kho riêng của ta ra, rồi mời người đến Trân Túy Các làm một bàn linh thực.”
+
+Đại trưởng lão cũng không chịu thua: “Ta có trà linh thượng hạng cất giữ đã lâu, Dao Chu uống trước một ít lót dạ.”
+
+Vì vậy, những người đang chờ bên ngoài Trừng Giới Đường đã nhìn thấy Thẩm Túy An và đại trưởng lão một trái một phải vây quanh Thẩm Dao Chu đi ra, một người rót trà, một người bóc linh quả, thái độ vô cùng ân cần.
+
+Rốt cuộc vừa rồi đã xảy ra chuyện gì vậy???
+
+Lúc này, Thẩm Túy An đã khôi phục lại dáng vẻ ôn hòa nho nhã trước đó: “Trước đây vì hiểu lầm, hành sự của ta có nhiều điều đắc tội, mong cháu gái đừng chấp nhặt với ta.”
+
+Thẩm Dao Chu là con của nhị phòng, theo thứ bậc, Thẩm Túy An đúng là chú ruột của nàng.
+
+Nhưng thái độ vừa mềm vừa cứng của Thẩm Túy An vẫn khiến Thẩm Dao Chu kinh ngạc.
+
+Quả nhiên là người có thể làm nên chuyện lớn!
+
+Đại trưởng lão thấy vậy, vội vàng nói: “Ta nghe nói Dao Chu hiện vẫn đang sống ở An Nghi Hạng, nơi đó nhà cửa dột nát, môi trường tệ hại, sao được chứ? Vừa khéo ta còn thừa một gian phòng, Dao Chu có muốn đến xem không?”
+
+Thẩm Túy An tiếp lời: “Thân phận của Dao Chu sao có thể ở đó, An Thành, truyền lệnh xuống, dọn dẹp Lan Đinh Viện cho Dao Chu ở.”
+
+Đại trưởng lão: “Lan Đinh Viện trống trải, Dao Chu ở một mình không sợ sao? Hơn nữa, Dao Chu gầy yếu như vậy, có thể thấy trước đây không được ăn uống tử tế nên bồi bổ thêm, ta có đầu bếp chuyên làm linh thiện, Dao Chu muốn ăn gì cũng có thể làm!”
+
+Thẩm Túy An: “Đúng rồi, hãy cử người đến mời đầu bếp của Trân Túy Các đến nấu linh thực cho Dao Chu, rồi tìm thêm vài nha hoàn lanh lợi cùng đưa đến Lan Đinh Viện, nhất định phải để Dao Chu ăn ở thoải mái.”!
+
+Hiện trường im phăng phắc, tất cả mọi người đều ngây người, chỉ nhìn Thẩm Túy An và đại trưởng lão diễn trò.
+
+Một người là Thẩm lục công tử vui buồn thất thường, âm hiểm tàn nhẫn, không ai dám đắc tội.
+
+Một người là đại trưởng lão tính tình nóng nảy, nắm giữ sinh tử, tất cả mọi người đều kính sợ.
+
+Bây giờ lại đang tranh sủng trước mặt một cô nương vừa mới cập kê?!
+
+Rốt cuộc là bọn họ đang nằm mơ hay là thế giới này đã thay đổi, núi sông đảo ngược, ma tu tập thể cải tà quy chính cũng không kinh hoàng bằng!
+
+Nhưng Thẩm Dao Chu là tâm điểm của cơn bão lại bình thản như không.
+
+Nàng là một người có nguyên tắc.
+
+Thầy đã từng dạy nàng, một bác sĩ giỏi phải có phẩm chất thanh liêm giản dị, không vì vật chất mà d.a.o động, cần kiệm dưỡng đức, liêm khiết lập thân!
+
+Thẩm Túy An ung dung tung ra con át chủ bài cuối cùng: “Một linh mạch năm trăm khối linh thạch trung phẩm.”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

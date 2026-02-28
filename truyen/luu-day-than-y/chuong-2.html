@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 2 - Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=5">Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</a> / 
+                <span id="chapterBreadcrumb">Chương 2</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 2</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=5" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 5;
+        const chapterId = 2;
+        const storyFolder = "luu-day-than-y";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Mặc gia mấy đời trung lương, toàn bộ nam nhân đều vì quốc gia mà hy sinh, bây giờ chỉ còn lại một đứa con nối dõi duy nhất là Mặc Cửu Diệp.
+Năm năm trước, sau khi vị huynh trưởng hy sinh trên chiến trường, cuối cùng Mặc Cửu Diệp mới mười tuổi đã phải cầm quân ra trận.
+
+Bây giờ, Mặc Cửu Diệp chiến thắng trở về, tại Mặc gia, Trương La Hạ lão phu nhân chọn ngày tốt để thành hôn.
+
+Tuy nhiên, nguyên chủ lại một lòng muốn hủy hôn, nàng không muốn giống với những nữ nhân trong Phủ Hộ Quốc Công kia, cả đời làm quả phụ.
+
+Suy cho cùng, nam nhân của Mặc gia có một người tính một người, đều là tuổi còn trẻ mà đã c.h.ế.t trên chiến trường.
+
+Nguyên chủ vì chuyện này mà làm trời làm đất, không biết làm thế nào mà nàng có một vị chính trực lại nhiều thành thật, bất luận như thế nào thì Hách Uyên Minh cũng không đồng ý hủy mối hôn sự này.
+
+Vì để nguyên chủ có thể thuận lợi gả vào Phủ Hộ Quốc công, Hách Uyên Minh và Hách phu nhân Lăng Tuyết Diễm không còn cách nào khác đành phải hạ thuốc nguyên chủ, muốn đợi đến khi gạo nấu thành cơm, con gái cũng chỉ có thể chấp nhận số phận.
+
+Không biết có phải do bọn họ không nắm rõ liều lượng thuốc hay không, làm cho nguyên chủ c.h.ế.t ở trên kiệu hoa, lúc này Hách Tri Nhiễm mới xuyên tới.
+
+Tuy nhiên, việc khiến cho Hách Tri Nhiễm có chút mờ mịt là đoạn lịch sử này nàng biết, thẳng đến khi Mặc Cửu Diệp bị lưu đày, đều không có đề cập qua việc hắn có thê tử.
+
+Lẽ nào là nguyên chủ thật sự c.h.ế.t ở trên kiệu hoa, không thể bái đường cùng Mặc Cửu Diệp, nên mới không có ghi chép?
+
+Tại thời điểm nàng đang nghĩ ngợi lung tung, tiếng ồn ào bên ngoài hỉ phòng ngày càng lớn. Nha hoàn hồi môn Xảo Ngọc nhẹ nhàng chạm vào cánh tay nàng:
+
+– “Đại tiểu thư, cô gia đến rồi.”
+
+Hách Tri Nhiễm nhẹ giọng đáp lại:
+
+– “Ừm”
+
+Một đám người vây quanh Mặc Cửu Diệp mặc một hỉ phục đỏ bước vào hỉ phòng.
+
+– Quốc công gia, hãy vén khăn trùm đầu lên đi! Đừng bỏ lỡ giờ lành.” Bà hỉ tươi cười rạng rỡ đưa cho Mặc Cửu Diệp một cây cân được buộc bằng một dải vải đỏ.
+
+– “Cửu đệ, nhanh lên đi, mọi người đều đang đợi xem Cửu đệ muội đó!”
+
+– “Đúng vậy, đúng vậy, Cửu đệ, đừng ngại ngùng…”
+
+Mặc Cửu Diệp cầm lấy cây cân, đi đến chỗ Hách Tri Nhiễm đang bị mấy tẩu tử vây quanh phía trước.
+
+Hắn dừng bước, dưới cái nhìn của mọi người, hắn nhẹ nhàng nâng chiếc khăn trùm đầu màu đỏ đang che khuất tầm nhìn của Hách Tri Nhiễm lên.
+
+Hách Tri Nhiễm theo bản năng nhìn về phía người trước mặt.
+
+Theo đánh giá, hắn cao khoảng một mét tám lăm, thân hình thẳng tắp, tứ chi mạnh mẽ và cơ bắp.
+
+Ngũ quan rõ ràng như một bức điêu khắc, có góc cạnh lại đẹp lạ thường, nó có phần giống với bức chân dung trong lăng mộ.
+
+Khuôn mặt khi không cười của hắn có ánh nhìn sắc bén, không tự giác cho người khác một loại áp bức!
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

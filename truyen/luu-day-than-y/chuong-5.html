@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 5 - Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=5">Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</a> / 
+                <span id="chapterBreadcrumb">Chương 5</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 5</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=5" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 5;
+        const chapterId = 5;
+        const storyFolder = "luu-day-than-y";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Nàng về tới sân, chỉ thấy tám vị tẩu tẩu và một tiểu cô đồng loạt chờ ở nơi đó.
+Tám vị tẩu tử đều là người từng trải, thấy Hách Tri Nhiễm quay về, không nhịn được tiến lên an ủi.
+
+“Cửu đệ muội, muội đừng sốt ruột, hoàng thượng gọi Cửu đệ tiến cung muộn như vậy, nhất định là có sự việc gì khẩn cấp, chắc sẽ không chậm trễ quá lâu đâu.”
+
+“Đúng vậy, Cửu đệ nhất định sẽ kịp thời trở vê động phòng với muội mà.”
+
+Các tẩu tử quá nhiệt tình, Hách Tri Nhiễm cũng biết bọn họ đều có thiện ý với mình, thế nhưng, giờ phút này nàng căn bản không thể nghe lọt những lời nói của bọn họ.
+
+Hách Tri Nhiễm nhìn tám vị tẩu tử đều rất trẻ tuổi, nàng có chút chua xót.
+
+Những nữ nhân hiền lành này số khổ, tuổi còn trẻ thì đã thành quả phụ.
+
+Cuối cùng còn phải lưu lạc đến kết cục bị lưu đày.
+
+Hách Tri Nhiễm suy đi nghĩ lại, vẫn định nhắc nhở một phen.
+
+“Các vị tẩu tẩu, mấy ngày nay ta cứ mơ một giấc mộng quái lạ, nói là phủ Quốc Công chúng ta sẽ bị tịch biên lưu đày.”
+
+Thôi Bích Đình đại tẩu luôn luôn điềm tĩnh bước lên kéo cánh tay của nàng, dịu giọng nói: “Cửu đệ muội, lời này không được nói lung tung, phủ Hộ Quốc Công chúng ta mấy đời trung lương, làm sao có thể sẽ bị tịch biên lưu đày?”
+
+“Xí xí xí… Lời xui xẻo này cũng không được nói lung tung, Cửu đệ muội, hôm nay bọn ta coi như không nghe thấy lời này.” Nhị tẩu Tạ Phương lập tức phun hai ngụm xuống mặt đất.
+
+Hách Tri Nhiễm biết, sau khi mình nhắc nhở sẽ là hiệu quả này, nhưng nàng không dự tính bỏ cuộc như vậy.
+
+“Các tẩu tẩu, ta cũng hy vọng đây không phải thật, nhưng giấc mơ này quá mức chân thật, hơn nữa mỗi ngày đều là cảnh tượng giống nhau, cho nên ta cảm thấy, chúng ta thà tin là có, chuẩn bị trước một chút cũng sẽ không tổn thất gì.”
+
+Mọi người thấy Hách Tri Nhiễm nói như thật, chợt trở nên rối rắm.
+
+Bình thường tiểu cô Mặc Hàm Nguyệt được nhiều huynh tẩu che chở lớn lên như thế kia, nhát gan nhất.
+
+Nàng ấy nghe Hách Tri Nhiễm nói xong, đã bị dọa sợ.
+
+Tiểu cô nương nói với tiếng khóc nức nở: “Các tẩu tẩu, ta sợ, đây nhất định sẽ không phải thật đâu.”
+
+Đại tẩu thấy vậy, ôm người vào lòng nhẹ giọng vỗ về: “Hàm Nguyệt đừng sợ, người ta đều nói nằm mơ là trái ngược.”
+
+Mặc Hàm Nguyệt lau nước mắt nơi khóe mắt, nũng nịu vào trong lòng đại tẩu.
+
+Đại tẩu nhìn các trục lí: “Thời gian không còn sớm nữa, hôm nay Cửu đệ muội vất vả, để muội ấy nghỉ ngơi sớm đi!”
+
+Hách Tri Nhiễm không biết có ai tin lời mình nói hay không, tóm lại, những gì nàng nên làm đều đã làm, còn về sau này như thế nào, cũng chỉ có thể đi từng bước một.
+
+Nàng trở về phòng, mấy nha hoàn hầu hạ nàng vệ sinh xong xuôi, thì Hách Tri Nhiễm đuổi toàn bộ người ra ngoài.
+
+
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

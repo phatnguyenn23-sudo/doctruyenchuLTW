@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 6 - Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=5">Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</a> / 
+                <span id="chapterBreadcrumb">Chương 6</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 6</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=5" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 5;
+        const chapterId = 6;
+        const storyFolder = "luu-day-than-y";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Bây giờ nàng cần yên lặng, chỉ có yên tĩnh, nàng mới có thể yên lòng suy xét bước tiếp theo phải làm sao.
+Mượn ánh sáng của nến đỏ, có thể nhìn thấy cả phòng tân hôn rực rỡ muôn màu, chỉ đáng tiếc, nàng không có năng lực mang những thứ này đi.
+
+Nếu như vậy, nàng chỉ có thể đặt mục tiêu lên ngân phiếu thuận tiện mang theo nhất.
+
+Nàng không biết hiện nay phủ Hộ Quốc Công có bao nhiêu ngân phiếu, trong của hồi môn của cha mẹ nguyên chủ cho nàng, lại có để hai ngàn lượng ngân phiếu.
+
+Hách Tri Nhiễm nghĩ tới đây, vội vàng đứng dậy, khoác một bộ y phục đi ra khỏi phòng.
+
+Xảo Ngọc vội vàng nghênh đón: “Đại tiểu thư có dặn dò gì.”
+
+Hách Tri Nhiễm xua tay: “Không gì, ta không ngủ được, đi xem thử của hồi môn, ngươi không cần đi theo.”
+
+Xảo Ngọc từ nhỏ đã bắt đầu hầu hạ Hách Tri Nhiễm, vô cùng hiểu rõ tính tình nói một không hai của vị đại tiểu thư này, thấy nàng không cho mình đi theo, tức khắc đáp một tiếng ngoan ngoãn ở lại chỗ cũ.
+
+Hôm nay vừa mới khiêng của hồi môn vào phủ Hộ Quốc Công, còn chưa kịp cất lên, lúc này toàn bộ để bên trong nhĩ phòng.
+
+Hách Tri Nhiễm trực tiếp mở cái rương đựng ngân phiếu, lấy một xấp ngân phiếu từ trong đó ra, kiểm tra một phen, không nhiều không ít vừa vặn hai ngàn lượng.
+
+Hách Tri Nhiễm cầm ngân phiếu trong tay, ý nghĩ đầu tiên của nàng chính là, lúc tịch biên, nhất định sẽ có người lục soát, giấu những ngân phiếu này ở đâu mới không bị người ta tìm thấy?
+
+Nếu nàng cũng giống như những nữ xuyên không trong tiểu thuyết, sở hữu một không gian thì tốt rồi, cất ngân phiếu vào trong không gian, an toàn không gì bằng, chỉ đáng tiếc…
+
+Trong lúc nàng oán giận đại thần xuyên không không công bằng, bỗng nhiên cảm thấy cảnh tượng trước mắt đã thay đổi.
+
+Nàng hết sức quen thuộc với cảnh tượng trước mắt, nơi này lại là phòng y tế của nàng.
+
+Chẳng lẽ, nàng chưa chết?
+
+Chẳng mấy chốc thì Hách Tri Nhiễm đã bị sự thật vô tình đánh bại.
+
+Nàng thử đẩy cửa phòng y tế ra, nhưng cánh cửa kia giống như trang trí, căn bản không có bất kỳ phản ứng gì, thậm chí ngay cả khe hở cũng không nhìn thấy.
+
+Cửa sổ cũng y chang, cứ như đã bị hàn chất…
+
+Chỉ chốc lát thì Hách Tri Nhiễm đã sắp xếp lại suy nghĩ, nàng quả thực đã xuyên không, phòng y tế này chính là cái gọi là ngón tay vàng xuyên không.
+
+Để nhanh chóng nắm bắt được thao tác của không gian này, Hách Tri Nhiễm nhẹ giọng thốt lên một câu: “Ra ngoài.”
+
+Quả nhiên, thân thể của nàng lập tức lần nữa xuất hiện trong nhĩ phòng cất giữ của hồi môn.
+
+Nàng cầm một cái rương lên trước, ý niệm khẽ động, cả người và cái rương xuất hiện trong không gian, có thể chứng tỏ, không gian này là cho phép vật ngoài tiến vào.
+
+Hách Tri Nhiễm đặt cái rương xuống, lần nữa rời khỏi không gian, lại thử dùng ý niệm đưa mấy rương của hồi môn đó vào không gian.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 13 - Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=6">Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</a> / 
+                <span id="chapterBreadcrumb">Chương 13</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 13</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=6" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 6;
+        const chapterId = 13;
+        const storyFolder = "cam-nang-sinh-ton";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Theo lời nha hoàn Bạch Chỉ, Khương phu nhân từ trước đến nay ăn uống không tốt, sức khỏe cũng ngày càng yếu. Muốn nửa đời sau sống tốt, chỗ dựa nhà mẹ đẻ là không thể thiếu, Khương Thư Yểu muốn lấy lòng Tương Dương Bá phu nhân, bèn bắt đầu từ việc ăn uống, vội vàng làm ra lọ dầu hoa tiêu này.
+
+Khương phu nhân không phải có vấn đề về sức khỏe, chỉ là năm xưa khi đấu đá với những thị thiếp trong hậu viện của Tương Dương bá đã bị thiệt thòi về ăn uống, kiêng khem nhiều năm, khẩu vị từ đó không còn tốt nữa.
+
+Là một blogger ẩm thực nổi tiếng, Khương Thư Yểu từng làm vài chuyên đề về ẩm thực cổ truyền, trong đó có giới thiệu riêng về dầu hoa tiêu. Trước khi ớt được du nhập vào Trung Quốc, hoa tiêu là một trong những nguồn nguyên liệu chính tạo nên vị cay của ẩm thực Tứ Xuyên.
+
+Trong “Bản thảo cương mục” có ghi, hoa tiêu “vị cay mà đắng, người địa phương hái vào tháng Tám, giã lọc lấy nước, trộn với vôi, gọi là dầu ngải, cũng gọi là dầu hoa tiêu cay”.
+
+Nói về món ăn k*ch th*ch vị giác, ẩm thực Tứ Xuyên chắc chắn đứng đầu. Có dầu hoa tiêu, kết hợp với gừng và tiêu Tứ Xuyên, có thể tạo ra hương vị cay tê đặc trưng của ẩm thực Tứ Xuyên.
+
+Xe ngựa lắc lư đến phủ Tương Dương bá, Tạ Tuân xuống xe trước.
+
+Phu thê Tương Dương bá đã đợi sẵn ở cửa, nhìn thấy Tạ Tuân đều sáng mắt lên, lại nghĩ đây là con rể của mình, hai người vừa có cảm giác tự hào, vừa có chút áy náy vì đã “gả” con gái cho hắn.
+
+Hina
+
+Tạ Tuân cảm thấy ánh mắt của hai người có chút kỳ lạ, nhưng không nghĩ nhiều, trước tiên hành lễ, sau đó nghiêng người đỡ Khương Thư Yểu xuống xe.
+
+Một cái quay đầu, hắn sững sờ.
+
+Chỉ thấy Khương Thư Yểu run rẩy bước xuống xe, dáng vẻ yếu đuối như liễu trước gió, nhẹ nhàng “bay” xuống từ bậc thang.
+
+Lông mày ngang, mắt long lanh nước, nàng tiến lên hành lễ, giọng nói nhỏ nhẹ như muỗi kêu: “Phụ thân, mẫu thân.”
+
+Trên gương mặt vốn dĩ bình thản của Tạ Tuân hiếm khi lộ ra vẻ kinh ngạc. Đây và Khương Thư Yểu trên xe ngựa nói năng hùng hồn, ôm lọ không buông tay kia chắc chắn là hai người khác nhau.
+
+Tương Dương Bá phu nhân thấy vậy hài lòng gật đầu, tiến lên đỡ lấy tay nàng: “Yểu Yểu…”
+
+Tương Dương bá thấy nàng hành xử đúng mực, hẳn là không làm mất mặt Tương Dương bá phủ, liền cười nói với Tạ Tuân: “Tiểu nữ được nuông chiều, mong Bá Uyên rộng lượng bỏ qua.” Bá Uyên là tên tự của Tạ Tuân.
+
+Tạ Tuân khẽ ho một tiếng, lại trở về dáng vẻ quân tử khiêm nhường, vội vàng phụ họa, theo sau Tương Dương bá nửa bước vào phủ, trò chuyện vài câu đã thân thiết với Tương Dương bá.
+
+Khương Thư Yểu trước khi xuất giá cũng đã ở với Tương Dương Bá phu nhân một thời gian, liếc mắt đã nhận ra sắc mặt bà không tốt, quan tâm hỏi: “Mẹ, mẹ sao vậy?”
+
+Tương Dương Bá phu nhân nắm tay nàng, lực đạo mạnh hơn vài phần, cuối cùng không nhịn được, than thở: “Con có biết không, vừa rồi mấy người ở hậu viện cũng muốn ra đón các con, bao nhiêu năm nay trong phủ ta ầm ĩ cũng thôi, hôm nay con về nhà mẹ đẻ mà họ còn muốn ra mặt, thật là không biết mình là ai nữa. Lão già hồ đồ kia lại còn đồng ý, nếu không phải ta nói lý lẽ với ông ấy một hồi, e rằng hôm nay họ đã toại nguyện rồi.”
+
+Bà hạ giọng, nhưng vì tức giận, âm thanh vẫn không đủ nhỏ. Tương Dương bá không nghe thấy, nhưng Tạ Tuân tai thính lại nghe rõ mồn một.
+
+Khương Thư Yểu khuyên nhủ: “Mẹ, đừng giận nữa, tức giận hại thân không đáng đâu.”
+
+“Yên tâm, ta chỉ hơi bực mình thôi, họ chẳng được lợi lộc gì đâu.”
+
+Tạ Tuân nghe những lời này không khỏi lúng túng, bước nhanh hơn. Hậu viện Tương Dương bá phủ quả nhiên hoang đường như lời đồn, Tương Dương Bá phu nhân nghe ra cũng khác xa với những chủ mẫu bình thường.
+
+“Ừm, đó là đương nhiên rồi, mẹ là giỏi nhất.” Khương Thư Yểu biết, Tương Dương Bá phu nhân đã coi việc đấu đá với các thiếp thất trong hậu viện là chuyện thường ngày, chỉ cần hậu viện Tương Dương bá chưa c.h.ế.t hết, Tương Dương Bá phu nhân sẽ luôn giữ một hơi thở để đối phó với họ, có lẽ cũng là vì đã đấu đá nhiều năm nên thấy vui vẻ chăng.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

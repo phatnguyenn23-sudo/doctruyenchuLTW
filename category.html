@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thể Loại - Đọc Truyện Chữ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="index.html#categories" class="nav-link active">Thể Loại</a></li>
+                <li><a href="about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="index.html#feedback" class="nav-link">Góp Ý</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="index.html">Trang chủ</a> / 
+                <a href="index.html#categories">Thể loại</a> / 
+                <span id="categoryBreadcrumb">Thể loại</span>
+            </div>
+
+            <h2 class="page-title" id="categoryTitle">Thể Loại Truyện</h2>
+            <div class="story-grid" id="categoryStories"></div>
+            <div class="pagination" id="categoryPagination"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryName = urlParams.get('name') || 'Tất cả';
+
+        const stories = [
+            {id: 1, title: "Khôn Ninh", author: "Thời Kính", desc: "Hậu cung của hoàng đế, là hậu cung của ta. Triều đình của hoàng đế, là trường săn của ta. Kiếp trước, Khương Tuyết Ninh là Mary Sue tiêu chuẩn, vì bảo tọa hoàng hậu, thông đồng khắp nơi, khuấy đảo trời đất.", views: 15000, chapters: 15, category: "Ngôn Tình, Trọng Sinh", isHot: true},
+            {id: 2, title: "Thần Đạo Đan Tôn", author: "Cô Đơn Địa Phi", desc: "Lăng Hàn - Một Đan Đế đại danh đỉnh định mang trong thân mình tuyệt thế công pháp vì truy cầu bước cuối, xé bỏ tấm màn thành thần nhưng thất bại đã phải bỏ mình. Thế nhưng, Lăng Hàn đã được trọng sinh.", views: 12000, chapters: 20, category: "Tiên Hiệp", isHot: true},
+            {id: 3, title: "Xuyên Về Cổ Đại Làm Tiểu Cô Nương Lợi Hại", author: "Bất Bình An", desc: "Một câu chuyện làm giàu có tiết tấu hài hước, chậm rãi nhưng rất cuốn và chữa lành.", views: 8000, chapters: 13, category: "Ngôn Tình, Xuyên Không", isHot: false},
+            {id: 4, title: "Đế Bá", author: "Yếm Bút Tiêu Sinh", desc: "Hôm nay, Lý Thất Dạ tỉnh lại sau giấc ngủ, Thúy Trúc tu luyện thành thần linh, cá chép hóa thành Kim Long, tiểu cô nương trở thành Cửu Giới Nữ Đế.", views: 10000, chapters: 12, category: "Tiên Hiệp", isHot: true},
+            {id: 5, title: "Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn", author: "Khuyết Danh", desc: "Thân là một người quân y đặc chủng, cô không theo đuổi thần tượng, chỉ sùng bái anh hùng.", views: 6000, chapters: 19, category: "Ngôn Tình, Xuyên Không", isHot: false},
+            {id: 6, title: "Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại", author: "Khả Nhạc Khương Thang", desc: "Khương Thư Yểu sau khi xuyên không trở thành một tiểu thư ác độc không được lòng người, gả cho Tạ Tuân.", views: 14000, chapters: 19, category: "Trọng Sinh, Ngôn Tình", isHot: true},
+            {id: 7, title: "Tiên Nghịch", author: "Nhĩ Căn", desc: "Tiên Nghịch là câu chuyện Tiên Hiệp kể về Vương Lâm - một thiếu niên bình thường, may mắn được gia nhập vào một môn phái tu tiên xuống dốc của nước Triệu.", views: 9000, chapters: 11, category: "Tiên Hiệp, Kiếm Hiệp", isHot: false},
+            {id: 8, title: "Mẹ Kế Ở Cổ Đại Làm Cá Mặn", author: "Minh Chi", desc: "Ôn Diệp kiếp trước khó khăn lắm mới đấu tranh đến vị trí tổng giám của công ty, bỗng bị tai nạn xe đầu thai thành con gái thứ của một gia tộc lớn thời xưa.", views: 11000, chapters: 20, category: "Ngôn Tình, Xuyên Không, Trọng Sinh", isHot: true},
+            {id: 9, title: "Thế Giới Hoàn Mỹ", author: "Thần Đông", desc: "Một hạt bụi có thể lấp biển, một cọng cỏ chém hết mặt trời mặt trăng và ngôi sao.", views: 7500, chapters: 17, category: "Tiên Hiệp, Kiếm Hiệp", isHot: false},
+            {id: 10, title: "Xuyên Thành Nữ Chính Làm Nông", author: "Thụ Thượng Đích Hàm Ngư Bính Càn", desc: "Chân Nguyệt, một cô gái từ thời hiện đại bị cuốn vào một thế giới cổ đại sau khi tận thế kết thúc.", views: 13000, chapters: 24, category: "Xuyên Không, Ngôn Tình", isHot: true},
+            {id: 11, title: "Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới", author: "Bạc Hà Miêu", desc: "Từ một bác sĩ phẫu thuật thiên tài xuyên thành phế vật của tu tiên giới.", views: 8500, chapters: 16, category: "Xuyên Không, Tiên Hiệp, Ngôn Tình", isHot: false},
+            {id: 12, title: "Nhất Niệm Vĩnh Hằng", author: "Nhĩ Căn", desc: "Nhất niệm thành biển cả, nhất niệm hóa nương dâu. Nhất niệm trảm nghìn Ma, nhất niệm giết vạn Tiên.", views: 9500, chapters: 17, category: "Tiên Hiệp", isHot: false}
+        ];
+
+        const itemsPerPage = 6;
+        let currentPage = 1;
+
+        const filteredStories = stories.filter(story => {
+            const storyCategories = story.category.split(',').map(cat => cat.trim());
+            return storyCategories.includes(categoryName);
+        });
+
+        document.getElementById('categoryTitle').textContent = `Thể Loại: ${categoryName}`;
+        document.getElementById('categoryBreadcrumb').textContent = categoryName;
+        document.title = `${categoryName} - Đọc Truyện Chữ`;
+
+        function renderStories(page) {
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedStories = filteredStories.slice(start, end);
+            
+            document.getElementById('categoryStories').innerHTML = paginatedStories.map(story => `
+                <div class="story-card" onclick="goToStory(${story.id})">
+                    <div class="story-image">${story.title.charAt(0)}</div>
+                    <div class="story-info">
+                        <div class="story-title">
+                            ${story.title}
+                            ${story.isHot ? '<span class="hot-badge">HOT</span>' : ''}
+                        </div>
+                        <div class="story-author">Tác giả: ${story.author}</div>
+                        <div class="story-desc">${story.desc}</div>
+                        <div class="story-meta">
+                            <span>👁️ ${story.views.toLocaleString()}</span>
+                            <span>📖 ${story.chapters} chương</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPagination(page) {
+            const totalPages = Math.ceil(filteredStories.length / itemsPerPage);
+            
+            let html = `
+                <button ${page === 1 ? 'disabled' : ''} onclick="changePage(${page - 1})">◀ Trước</button>
+                <span>Trang ${page} / ${totalPages}</span>
+            `;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="${i === page ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+            }
+            
+            html += `<button ${page === totalPages ? 'disabled' : ''} onclick="changePage(${page + 1})">Sau ▶</button>`;
+            
+            document.getElementById('categoryPagination').innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderStories(currentPage);
+            renderPagination(currentPage);
+        }
+
+        function goToStory(storyId) {
+            window.location.href = `story.html?id=${storyId}`;
+        }
+
+        renderStories(1);
+        renderPagination(1);
+    </script>
+</body>
+</html>

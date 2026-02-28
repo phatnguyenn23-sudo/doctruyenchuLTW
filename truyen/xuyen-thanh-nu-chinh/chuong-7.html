@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 7 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 7</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 7</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 7;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Nếu không có vấn đề gì thì bắt đầu tính sổ thôi!
+
+Lúc đó không có ai chứng kiến, hiện trường chỉ có ba nữ nhi nhà Kiều và Chân thị, còn bên phía Lâm gia thì có Lâm Đại Hổ và Mã thị.
+
+Theo lời mô tả từ cả hai phía, Lâm Đại Hổ giở trò lưu manh nên bị Chân thị đánh, sau đó hài tử đó định đâm Chân thị nhưng lại bị đánh tiếp.
+
+Mã thị thấy vậy liền định đánh Chân thị, nhưng lại bị Kiều Đại quay về đánh trả.
+
+Chân thị bên này thì bị sợ đến mức đau bụng, còn bên Lâm gia thì Lâm Đại Hổ rụng răng, Mã thị cũng bị sưng trán.
+
+Nói về mức độ thương tích, thì bên Lâm gia nhìn có vẻ nặng hơn, nhưng trong bụng Chân thị lại có đứa bé.
+
+Nếu có chuyện gì xảy ra thì có thể dẫn đến hai mạng người, hơn nữa sự việc bắt đầu cũng là do Lâm Đại Hổ bắt nạt Kiều Tiểu Thảo.
+
+Thôn trưởng nói: “Hai bên đều có lỗi, ai bị thương thì tự chịu trách nhiệm.
+
+Mã thị, sau này coi chừng nhi tử nhà mình cho cẩn thận, sao lại để nó đi đâm một thai phụ như vậy?”
+
+Mã thị không chịu: “Không được! Nhi tử của ta bị rụng răng, mặt ta cũng bị sưng, bọn họ phải bồi thường tiền cho chúng ta!”
+
+Thôn trưởng vung tay áo: “Cãi cọ làm gì! Ngươi là thôn trưởng hay ta là thôn trưởng? Ai bảo con ngươi đi bắt nạt con người ta trước.
+
+Nếu ngươi muốn tiền, vậy việc con trai ngươi giở trò lưu manh có nên bị nhốt vào chuồng heo không? Lâm Thạch, quản lý thê tử của ngươi cho tốt!”
+
+Lâm Thạch vội vàng kéo Mã thị lại: “Thôi thôi, thôn trưởng, chúng ta không có ý kiến.”
+
+Mã thị lẩm bẩm nhỏ giọng: “Thôn trưởng cũng họ Kiều, tất nhiên sẽ bênh vực người nhà Kiều gia.
+
+Hơn nữa, ai thấy nhi tử của ta giở trò lưu manh?” Lâm Thạch lập tức trừng mắt, liếc nhìn mụ ta một cái.
+
+—
+
+Thôn trưởng đúng là họ Kiều, nhưng thực ra đã cách Kiều gia đến năm đời, nên dù nói là họ hàng cũng đã rất xa rồi.
+
+Cả thôn Đại Nam này đều là những gia đình từ nơi khác di cư đến trong thời chiến loạn trước đây, nên trong thôn có rất nhiều họ khác nhau.
+
+Lâm Thạch đã lên tiếng, nên Mã thị không dám nói thêm gì nữa.
+
+Khi đại phu bước ra khỏi phòng, bà liền kéo ông ta lại để kiểm tra cho nhi tử nhà mình: “Đại phu, làm ơn xem giúp nhi tử nhà ta với.”
+
+Đại phu kiểm tra thương tích của Lâm Đại Hổ, rồi nói: “Không có gì nghiêm trọng, chỉ là rụng răng thôi.
+
+Hài tử đang thay răng, nên răng sữa sớm muộn gì cũng phải rụng.
+
+Răng mới đã bắt đầu mọc lên rồi, rụng sớm thậm chí còn tốt hơn, sẽ không ảnh hưởng đến răng mới.
+
+Thực ra rụng là tốt.”
+
+Mã thị thắc mắc: “Sao lại tốt? Miệng nhi tử của ta đầy máu thế này mà?”
+
+Đại phu đáp: “Người nào rụng răng mà chẳng chảy máu, chỉ cần về nhà súc miệng là được, không cần uống thuốc.”
+
+Mã thị cảm thấy khó chịu, “Vậy đại phu nhìn xem đầu của ta, có phải bị va chạm mạnh không?”
+
+Đại phu lại kiểm tra đầu bà, rồi bắt mạch: “Chỉ cần mua chút rượu thuốc về xoa bóp là ổn, không có gì đáng lo, vài ngày là khỏi.”
+
+Mã thị bực bội: “Sao cái gì cũng không sao vậy, đầu ta đau thế này mà!”
+
+Đại phu bực mình: “Hắc! Bà này, không có gì còn không tốt à? Tiền khám sáu văn.”
+
+Mã thị phàn nàn: “Sao đắt thế? Không phải ba văn sao?”
+
+Đại phu nghiêm mặt: “Hai người thì phải trả gấp đôi chứ! Bà trả tiền không?”
+
+Lâm Thạch vội vàng lấy ra sáu văn tiền đưa cho thầy thuốc: “Đây đại phu, thê tử nhà ta không hiểu chuyện, cảm ơn đại phu.”
+
+Mã thị bực tức nghĩ: Sao lại cứ như mọi chuyện đều là lỗi của mình thế này? Tiền này đáng lẽ phải do Kiều gia trả chứ! Nhưng vì hiện tại mọi người vẫn còn đó, nên mụ ta không dám nói thêm gì.
+
+Khi thấy mọi chuyện đã ổn, thôn trưởng yêu cầu mọi người giải tán.
+
+Trước khi rời đi, ông hỏi Kiều Đại: “Nhi tử ta cũng về cùng với ngươi phải không?”
+
+Kiều Triều đáp: “Vâng, đã về rồi.”
+
+Thôn trưởng nói: “Tốt rồi, mọi người giải tán đi, không ra đồng làm việc à? Đi nhanh!”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

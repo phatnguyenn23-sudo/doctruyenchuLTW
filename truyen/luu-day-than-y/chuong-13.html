@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 13 - Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=5">Lưu Đày Thần Y Mang Theo Không Gian Chạy Nạn</a> / 
+                <span id="chapterBreadcrumb">Chương 13</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 13</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=5" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 5;
+        const chapterId = 13;
+        const storyFolder = "luu-day-than-y";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Mặc lão phu nhân dẫn đầu đi đến trước giường nhi tử, tuy trong mắt rưng rưng, để người ta nhìn vẫn cứng cỏi như cũ.
+“Cửu Diệp, con bị thương như thế nào?”
+
+“Mẫu thân, hài nhi không sao, chỉ là một ít thương ngoài da.”
+
+“Cửu đệ, tại sao đệ lại bị thương?”Tứ tẩu quan tâm hỏi.
+
+Mặc Cửu Diệp nhìn một vòng.
+
+“Chờ các tẩu tẩu đến đông đủ, ta sẽ nói cho mọi người biết.”
+
+Thấy Mặc Cửu Diệp nói như vậy, mọi người không ai tiếp tục truy hỏi, mà là chân thành quan tâm tình hình vết thương của hắn.
+
+Một lát sau, mấy vị tẩu tẩu cách nơi này xa một chút cũng đã đến nơi.
+
+Hách Tri Nhiễm cảnh giác ra ngoài dặn dò hạ nhân, canh cửa cẩn thận, không cho phép bất cứ ai vào.
+
+Đối với sự tỉ mỉ của Hách Tri Nhiễm, Mặc Cửu Diệp cảm thấy rất thỏa đáng, đồng thời, nhận thức trước kia của hắn đối với Hách Tri Nhiễm đã có chuyển biến khá lớn.
+
+Nếu không có cảnh ngộ lần này, có lẽ hắn sẽ thử sống chung cả đời thật tốt với đối phương.
+
+Chỉ đáng tiếc, tạo hóa trêu người, ông trời không cho hắn cơ hội như vậy.
+
+Mặc Cửu Diệp thu hồi suy nghĩ bay xa, trầm giọng nói: “Mẫu thân, các vị tẩu tẩu, hôm nay ta tiến cung bị hoàng thượng làm khó dễ, bị đánh năm mươi đại bản.”
+
+Nghe vậy, các vị tẩu tẩu hoàn toàn mất bình tĩnh.
+
+“Cửu đệ, rốt cuộc đệ đã làm sai gì, hoàng thượng lại đánh đệ?”
+
+“Đúng vậy Cửu đệ, đệ bị thương có nặng không, năm mươi đại bản cũng không phải đùa giỡn.” “Cửu đệ…”
+
+Nghe một loạt quan tâm, dù là con người kiên cường như Mặc Cửu Diệp cũng cảm thấy ấm áp.
+
+Gia đình hài hòa như thế, e rằng từ hôm nay trở đi thì sẽ không còn tồn tại nữa.
+
+Mặc dù trong lòng không nỡ, nhưng việc nên làm vẫn phải làm.
+
+“Mẫu thân, các vị tẩu tẩu, xem xét từ chuyện hôm nay, hoàng thượng đã không dung nạp được sự tồn tại của phủ Hộ Quốc Công ta, chỉ sợ chẳng mấy chốc thì sẽ hạ chỉ trừng phạt, nhẹ thì lưu đày nặng thì chặt đầu.”
+
+Mặc Cửu Diệp cố ý nói sự việc nghiêm trọng một chút, hy vọng những tẩu tẩu đó có thể biết khó mà lui.
+
+Nghe vậy, ánh mắt của tám vị tẩu tẩu đồng loạt hướng về Hách Tri Nhiễm.
+
+Lúc bọn họ rời khỏi bên phòng tân hôn này, Cửu đệ muội cũng từng nhắc nhở như vậy.
+
+Lúc đó bọn họ còn không để bụng, cho rằng Cửu đệ muội ở đó lải nhải buồn lo vô cớ.
+
+Tuy nhiên, nghe thấy lời như vậy từ trong miệng của Mặc Cửu Diệp, không thể không khiến bọn họ bắt đầu coi trọng.
+
+Hách Tri Nhiễm chạm vào những ánh mắt dò xét kia, chỉ là trịnh trọng nhẹ nhàng gật đầu với bọn họ, dùng cách này để chứng minh vừa rồi mình không nói bậy.
+
+“Cửu Diệp, con nói thật sao?” Giờ phút này Mặc lão phu nhân luôn điềm tĩnh cũng hơi mất bình tĩnh.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

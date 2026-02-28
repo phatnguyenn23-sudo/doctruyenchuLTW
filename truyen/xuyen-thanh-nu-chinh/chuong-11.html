@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 11 - Xuyên Thành Nữ Chính Làm Nông</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=10">Xuyên Thành Nữ Chính Làm Nông</a> / 
+                <span id="chapterBreadcrumb">Chương 11</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 11</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=10" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 10;
+        const chapterId = 11;
+        const storyFolder = "xuyen-thanh-nu-chinh";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Lâm Thạch phẫn nộ: “Cái gì mà trưởng thôn!”
+Lâm Thủy lập tức nhìn quanh, thấy không có ai, liền quát nhỏ: “Nói nhỏ thôi! Nếu bị nghe thấy, mà để trưởng thôn biết được, thì rắc rối lớn đấy.”
+Lâm Thạch bực bội: “Vậy con phải chịu thiệt thòi sao?”
+Lâm Thủy nói: “Đợi sau này rồi tính.”
+“Vâng.”
+Vì trong nhà có thịt nấu, lại có đậu hũ, rau xanh, và dưa muối, nên ai cũng thèm thuồng khi nhìn vào mâm cơm.
+Chân Nguyệt vẫn được một bát canh trứng, Kiều Triều liếc nhìn thấy chỉ có Chân thị mới có canh trứng.
+
+Gia đình này đến cả mỗi người một quả trứng cũng không có, xem ra sau này cần phải cải thiện bữa ăn cho mọi người trong nhà.
+Mọi người ngồi xuống, Kiều Trần thị bắt đầu chia thức ăn.
+
+Đầu tiên là Kiều Đại Sơn, sau đó đến Kiều Triều, vì Kiều Triều là người mang tiền về, nên được chia nhiều thịt hơn.
+
+Đến lượt Chân Nguyệt, nàng cũng được chia nhiều thịt hơn, rồi đến Tiểu Hoa, Tiểu Thảo, và Tiểu Niên, mỗi đứa đều được hai miếng thịt.
+Ai nấy đều cười tươi khi nhìn vào mâm cơm.
+Trong bát Chân Nguyệt có cả thịt nạc và thịt mỡ.
+
+Nếu là người khác chắc sẽ thích thịt mỡ vì béo ngậy, nhưng Chân Nguyệt chỉ thích ăn thịt nạc.
+
+Thời đại này thịt heo khá hôi, thường chỉ dành cho người nghèo mới ăn.
+Chân Nguyệt ăn vài miếng thịt nạc rồi không muốn ăn nữa.
+
+Ban đầu nàng rất thèm thịt, nhưng khi ăn xong lại thấy vị chẳng ra gì…!Nàng nhìn quanh bàn cơm, định chia phần thịt của mình đi.
+
+Ở bên kia, Kiều Triều cũng thấy thịt heo khó ăn, hơn nữa phần lớn thịt trong bát hắn là thịt mỡ, thứ mà hắn không thích.
+Lúc này, một đôi đũa gắp thịt vào bát Kiều Triều.
+
+Hắn ngẩng đầu lên, thấy Chân Nguyệt đang gắp thịt, phần lớn là thịt mỡ, sang bát hắn.
+Kiều Triều: …
+Những người khác cũng nhìn thấy hành động của Chân Nguyệt.
+
+Kiều Trần thị hỏi dò: “Chân thị, con không ăn thịt sao?”
+Chân Nguyệt bình thản trả lời: “Cháu đích tôn của ngài không thích ăn.”
+Kiều Trần thị nhìn vào bụng nàng, nghĩ rằng đúng là khẩu vị của thai phụ có thể thay đổi.
+
+Trước kia Chân thị ăn thịt rất nhanh, giờ lại không thích ăn, chắc là do ảnh hưởng của đứa bé.
+Tiền thị nói: “Đại tẩu, nếu lần sau tỷ không ăn thì để ta ăn, ta thích ăn thịt lắm!” Thật không ngờ lại có người không thích ăn thịt.
+
+Lúc nàng mang thai, thèm ăn thịt đến phát điên.
+Chân Nguyệt liếc nhìn nàng một cái nhưng không nói gì.
+Kiều Triều nhìn bát thịt, do dự một lúc, cuối cùng chia phần thịt cho Kiều Đại Sơn, Kiều Trần thị, rồi chia cho ba đứa nhỏ.
+Mọi người lại nhìn hắn, Kiều Triều bình thản nói: “Ta đã ăn ở huyện thành rồi, các ngươi ăn đi.”
+
+Kiều Trần thị định gắp lại miếng thịt trong bát để đưa về cho Kiều Triều, nói: “Con làm việc vất vả, ăn nhiều một chút cũng không sao.”
+Kiều Triều nghiêng bát tránh, đáp: “Không cần đâu.” Sau đó, hắn ăn hết thức ăn trong bát, đặt bát xuống và nói: “Ta no rồi.”
+Chân Nguyệt liếc nhìn hắn một cái, sau đó ăn nốt canh trứng, rồi ăn rau xanh và đậu hũ cùng với cơm.
+
+Khi ăn xong, nàng cũng đặt bát xuống và đứng dậy rời đi.
+Ba nữ hài vui vẻ khi được ăn thịt, cả ba vừa ăn vừa cảm thấy hôm nay thật tuyệt vời.
+Tiểu Niên nói: “Nếu ngày nào cũng được ăn thịt thì tốt quá.”
+Tiểu Thảo đáp: “Đúng vậy.”
+Tiền thị cười nói: “Mỗi ngày ăn thịt thì không có đâu, các con ăn nhanh lên, lát nữa ta còn phải dọn dẹp chén bát.”
+“Vâng.”
+Trong phòng, Chân Nguyệt ngồi ở mép giường, còn Kiều Triều ngồi bên cạnh bàn.
+
+Cả hai đều im lặng, lúc này trời cũng đã chạng vạng, Chân Nguyệt nhìn ra ngoài, rồi nói: “Thắp đèn lên, lát nữa đi lấy nước ấm cho ta.”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

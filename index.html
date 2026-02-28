@@ -1,0 +1,75 @@
+6<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đọc Truyện Chữ - Kho Truyện Hay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link active">Trang Chủ</a></li>
+                <li><a href="#" class="nav-link" data-page="hot">Truyện Hot</a></li>
+                <li><a href="#" class="nav-link" data-page="categories">Thể Loại</a></li>
+                <li><a href="about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="#" class="nav-link" data-page="feedback">Góp Ý</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div id="home" class="page-content">
+                <h2 class="page-title">Truyện Mới Cập Nhật</h2>
+                <div class="story-grid" id="homeStories"></div>
+                <div class="pagination" id="homePagination"></div>
+            </div>
+
+            <div id="hot" class="page-content hidden">
+                <h2 class="page-title">🔥 Truyện Hot - Đọc Nhiều Nhất</h2>
+                <div class="story-grid" id="hotStories"></div>
+                <div class="pagination" id="hotPagination"></div>
+            </div>
+
+            <div id="categories" class="page-content hidden">
+                <h2 class="page-title">Thể Loại Truyện</h2>
+                <div class="category-list" id="categoryList"></div>
+            </div>
+
+            <div id="feedback" class="page-content hidden">
+                <h2 class="page-title">Góp Ý & Liên Hệ</h2>
+                <form class="feedback-form" id="feedbackForm">
+                    <div class="form-group">
+                        <label for="name">Họ và Tên:</label>
+                        <input type="text" id="name" name="name" required placeholder="Nhập họ và tên của bạn">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Tiêu đề:</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Tiêu đề góp ý">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Nội dung góp ý:</label>
+                        <textarea id="message" name="message" required placeholder="Nhập nội dung góp ý của bạn..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Gửi Góp Ý</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

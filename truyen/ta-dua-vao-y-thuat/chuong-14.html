@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 14 - Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=11">Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</a> / 
+                <span id="chapterBreadcrumb">Chương 14</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 14</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=11" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 11;
+        const chapterId = 14;
+        const storyFolder = "ta-dua-vao-y-thuat";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Hắn kìm nén cảm xúc cuồn cuộn trong mắt, nhỏ giọng nói: “Đa tạ.”
+“Không có gì.” Thẩm Dao Chu lắc lắc túi trữ vật trong tay: “Ngươi đã trả tiền khám bệnh rồi mà.”
+
+Thẩm Túy An: “! “
+
+Sau khi Thẩm Túy An rời đi, Thẩm Dao Chu lập tức chui vào hệ thống.
+
+Hệ thống đã mở khóa nhiệm vụ và cây kỹ năng.
+
+Thẩm Dao Chu hứng thú nhất chính là cây kỹ năng, cây kỹ năng có màu vàng kim, hiện tại chỉ mới lộ ra phần gốc, hiển thị hai chữ Linh mạch, nửa phần trên vẫn còn chìm trong sương mù.
+
+Trên cây mọc ra rất nhiều cành nhánh, toàn bộ đều là các ca phẫu thuật liên quan đến linh mạch, chỉ có điều hiện tại tất cả đều có màu xám, chỉ có một nhánh sáng lên, trên đó viết “Thuật thanh trừ đan độc”, phía sau còn có một dòng chữ nhỏ – Độ thành thạo: Tinh thông.
+
+Theo hệ thống giải thích, độ thành thạo kỹ năng được chia thành bốn cấp: Nhập môn, Tinh thông, Chuyên gia và Đại sư.
+
+Thẩm Dao Chu sửng sốt một chút, sau đó hiểu ra, mặc dù nàng là người mới tu tiên nhưng bản thân nàng rất thành thạo về ngoại khoa, vì vậy nàng đã trực tiếp bỏ qua giai đoạn nhập môn.
+
+Xem xong cây kỹ năng, nàng lại vào hệ thống nhiệm vụ.
+
+Hệ thống nhiệm vụ được chia thành nhiệm vụ chính tuyến, nhiệm vụ phụ tuyến và nhiệm vụ treo thưởng.
+
+Nhưng hiện tại hai nhiệm vụ sau vẫn chưa xuất hiện, chỉ có nhiệm vụ chính tuyến.
+
+[Nhiệm vụ chính tuyến một: Nâng cao “Thuật thanh trừ đan độc” lên cấp Chuyên gia.]
+
+[Phần thưởng nhiệm vụ: Điểm kỹ năng +1]
+
+Điểm kỹ năng dùng để kích hoạt các ca phẫu thuật trên cây kỹ năng, các ca phẫu thuật khác nhau cần số điểm kỹ năng khác nhau, vì vậy điểm kỹ năng rất quan trọng ở giai đoạn đầu.
+
+Thẩm Dao Chu nhớ lại quá trình nàng chữa trị cho Thẩm Túy An.
+
+Kỹ thuật của nàng không có vấn đề gì nhưng tu vi của nàng thấp, việc kiểm soát linh lực còn khá vụng về, có lẽ vì lý do này mà nàng chỉ dừng lại ở cấp độ Tinh thông.
+
+Tăng tu vi thì không thể nhưng việc kiểm soát linh lực có thể nâng cao thông qua luyện tập, giúp nâng độ chính xác và tỉ mỉ hơn.
+
+Đúng lúc này, một người hầu gõ cửa phòng nàng.
+
+“Dao Chu cô nương, đại trưởng lão đến thăm.”
+
+Thẩm Dao Chu sửng sốt, nàng có chút ấn tượng mơ hồ về đại trưởng lão, đó là vị lão gia gia điên cuồng nội đấu với Thẩm Túy An.
+
+Đại trưởng lão thân hình gầy gò, tóc bạc trắng, vẻ mặt không cười trông rất khó gần.
+
+Ông ta quản lý Trừng Giới Đường, thời trẻ cũng là đệ tử có thiên phú nhất của Thẩm gia, chỉ là sau khi bước vào giai đoạn Kim đan, tu vi của ông ta đã dừng lại.
+
+Ông ta không cam lòng, đã ăn rất nhiều đan dược để đột phá, lúc đầu quả thực có tác dụng nhưng sau đó tác dụng ngày càng nhỏ, còn sự tắc nghẽn linh lực thì ngày càng nghiêm trọng.
+
+Theo tuổi tác ngày càng cao, sự tắc nghẽn này dần dần biến thành đau đớn, ông ta thậm chí còn cảm thấy linh lực giống như lưỡi dao, chảy qua từng chỗ đều mang đến cơn đau dữ dội.
+
+Ông ta cũng đã gặp không ít y tu nhưng không ai có thể chữa khỏi cho ông ta, thậm chí còn không tìm ra được nguyên nhân, ông ta vốn đã cam chịu số phận nhưng sự xuất hiện của Thẩm Dao Chu đã khiến ông ta nhìn thấy hy vọng.
+
+Chỉ là Lan Đinh Viện bị Thẩm Túy An canh giữ nghiêm ngặt, ông ta chỉ có thể phái người theo dõi Lan Đinh Viện, đợi Thẩm Túy An vừa rời đi là vội vàng chạy đến.
+
+
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 15 - Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=11">Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</a> / 
+                <span id="chapterBreadcrumb">Chương 15</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 15</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=11" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 11;
+        const chapterId = 15;
+        const storyFolder = "ta-dua-vao-y-thuat";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Thẩm Dao Chu đang muốn thử nâng cao khả năng kiểm soát linh lực trong thực tế, quả thực là buồn ngủ gặp chiếu manh.
+Nàng cẩn thận kiểm tra cơ thể của đại trưởng lão, mặc dù cũng là đan độc nhưng tình trạng của đại trưởng lão nghiêm trọng hơn Thẩm Túy An rất nhiều.
+
+Thẩm Túy An vì thời gian còn ngắn nên đan độc chỉ bám vào linh mạch của hắn, nhưng đại trưởng lão này có lẽ vì thời gian đã lâu nên gần như đã dính liền với linh mạch.
+
+Nếu Thẩm Dao Chu cưỡng ép thanh trừ, e rằng sẽ trực tiếp xé rách linh mạch.
+
+Thẩm Dao Chu không khỏi chìm vào trầm tư.
+
+Đại trưởng lão là người quản lý Trừng Giới Đường, từ trước đến nay đều là ông ta nắm giữ vận mệnh của người khác, đây là lần đầu tiên ông ta giao phó vận mệnh của mình cho người ngoài, đặc biệt là Thẩm Dao Chu vẫn luôn không nói gì khiến ông ta càng thêm lo lắng.
+
+“Dao Chu, độc của lão phu có phải rất nghiêm trọng không, có phải không thể chữa khỏi không?”
+
+Thẩm Dao Chu hoàn hồn, nàng nhìn thấy nỗi sợ hãi trong mắt đại trưởng lão nhưng không vội an ủi ông ta, chỉ khách quan nói cho ông ta biết tình hình độc tố.
+
+Đại trưởng lão nghe xong cả người thất hồn lạc phách: “Nói như vậy, lão phu đây là không thể chữa khỏi sao?”
+
+Thẩm Dao Chu lắc đầu: “Không phải không thể chữa khỏi, mà là độ khó tương đối cao, hơn nữa khả năng phẫu thuật thất bại cũng sẽ tương đối lớn.”
+
+Đại trưởng lão: “Ta không sợ.”
+
+Thẩm Dao Chu lại nghĩ đến một kỹ năng trên cây kỹ năng – Thuật khâu nối linh mạch (Cơ bản).
+
+Nếu có kỹ năng này, có lẽ có thể phối hợp với thuật thanh trừ đan độc để phẫu thuật cho đại trưởng lão.
+
+Nhưng tiền đề của việc này là nàng phải hoàn thành nhiệm vụ chính tuyến một trước, nâng “Thuật thanh trừ đan độc” lên cấp Chuyên gia.
+
+Nàng đã làm phẫu thuật nhiều năm, hiểu rất rõ một đạo lý, muốn nâng cao trình độ phẫu thuật không có đường tắt, chỉ có không ngừng luyện tập, số lượng phẫu thuật tăng lên thì kỹ thuật cũng sẽ tăng lên.
+
+Vì vậy, nàng đã đề xuất với đại trưởng lão, muốn chữa trị thêm một số bệnh nhân, như vậy mới có thể nắm chắc hơn tình hình của ông ta.
+
+Đối với đại trưởng lão mà nói, đây chính là trời quang mây tạnh, ông ta không nói hai lời liền đồng ý.
+
+Đúng như nàng đã nói trước đó, không phải ai cũng có tư cách trở thành bệnh nhân đan độc, đại trưởng lão muốn tìm người vẫn cần một khoảng thời gian.
+
+Nhân khoảng thời gian này, Thẩm Dao Chu định sắp xếp lại “bệnh viện” của nàng.
+
+Chỉ là nhìn một cái nàng đã có chút thất vọng.
+
+Về mặt điều trị, Thân Khương và những người khác với tư cách là y tá vẫn có tác dụng rất lớn, nhưng về mặt quản lý và hậu cần, nhược điểm của họ đã bộc lộ.
+
+Thẩm Dao Chu huấn luyện hỗn loạn trong hai ngày, không khỏi ngửa mặt lên trời than dài: Thần xuyên không ơi, ban cho ta một trưởng khoa điều dưỡng đi!
+
+Thần xuyên không đương nhiên sẽ không để ý đến nàng, nhưng Thẩm Dao Chu lại vô tình phát hiện ra một nhân tài.
+
+– Lăng Tân Nguyệt.
+
+Chính là người xuất hiện ở phần mở đầu, nữ tử giàu có phàm trần có ước mơ đến Thẩm gia làm nha hoàn, phát ngôn rất phô trương.
+
+Lúc đó nàng ta vì căng thẳng mà bị co thắt khí quản, suýt c.h.ế.t vì ngạt thở, Thẩm Dao Chu đã phẫu thuật cấp cứu cho nàng ta, sau đó khi Thẩm Dao Chu tháo chỉ cho Lăng Tân Nguyệt, thấy nàng ta thực sự muốn ở lại, liền nói với Thẩm quản gia một tiếng giữ nàng ta lại ở Lan Đinh Viện.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

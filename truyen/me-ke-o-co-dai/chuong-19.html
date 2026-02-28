@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 19 - Mẹ Kế Ở Cổ Đại Làm Cá Mặn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=8">Mẹ Kế Ở Cổ Đại Làm Cá Mặn</a> / 
+                <span id="chapterBreadcrumb">Chương 19</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 19</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=8" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 8;
+        const chapterId = 19;
+        const storyFolder = "me-ke-o-co-dai";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+chỉ tiếc thời vận của cô nương ấy không tốt lắm, trước đó từng định hôn sự, nhưng vì một số nguyên nhân bất đắc dĩ mà phải hủy bỏ, để rồi trì hoãn mãi đến độ tuổi này, mẫu thân của nàng sợ nàng vì chuyện này mà nghẹn ra tâm bệnh bèn nhân dịp buổi thưởng hoa yến hôm nay dẫn nàng đến đây thả lỏng một chút."
+
+Vĩnh Thành Bá phu nhân không nói quá rõ ràng, cố ý chừa lại chỗ trống.
+
+"Trì hoãn đến độ tuổi này?" Phu nhân trẻ tuổi cẩn thận liếc nhìn cô nương ở đẳng xa, quay đầu lại hỏi: "cô nương này năm nay bao nhiêu tuổi rồi?"
+
+Vĩnh Thành Bá phu nhân trả lời đúng sự thật: "Vừa trải qua sinh thần hai mươi tuổi chưa lâu."
+
+Phu nhân trẻ tuổi nghe vậy, khẽ nhíu mày.
+
+Vĩnh Thành Bá phu nhân nhìn không ra rốt cuộc người trước mắt có thái độ gì, bà ấy không ngờ mình chỉ theo thói quen gửi thiệp mời cho Quốc công phủ, vậy mà Từ Quốc công phu nhân lại đến thật.
+
+Chẳng qua Vĩnh Thành Bá phu nhân không cần rối rắm quá lâu đã hiểu, nguyên phối của Nhị gia Từ Quốc công phủ mất đã gần hai năm rồi, nghĩ đến hẳn là muốn cưới kế thê.
+
+Thật ra Vĩnh Thành Bá phu nhân muốn để vị Quốc công phu nhân trẻ tuổi nhất từ trước đến nay của Đại Tấn nhìn nữ nhi của mình nhiều chút.
+
+Nếu làm kế thất nhà khác, bà ấy tuyệt đối sẽ không suy xét, nhưng Từ Quốc công phủ lại không giống vậy. Phải biết rằng kể từ ngày Đại Tấn khai quốc tới nay, tổng cộng chỉ sắc phong hai vị Quốc công, một người trong đó là tằng ngoại tổ phụ của đương kim thánh thượng, và người còn lại chính là Từ gia.
+
+Tước vị của Từ gia là dựa vào chiến công từng bước thăng tiến, đều là quân công hàng thật, trước khi Đại gia Từ gia thừa tập tước vị đã là tam phẩm Định Viễn Tướng Quân. Bây giờ sau khi thừa tước, bởi vì biên quan Đại Tấn không có chiến sự cho nên tạm thời nhàn rỗi ở nhà.
+
+Tuy rằng Từ gia Nhị gia không thừa tập tước vị nhưng lại là Trạng Nguyên lang năm Khánh Đức thứ ba mươi mốt, năm đó hắn bất quá chỉ mới mười lăm.
+
+Cho đến hôm nay, hắn đã là Hình Bộ Thị Lang trẻ tuổi nhất, cận thần thiên tử, nhận được sự tin tưởng của Hoàng Đế.
+
+Nếu không phải Tiên Đế đã già... chỉ sợ rằng vị Nhị gia Từ gia này thăng chức càng nhanh hơn nữa.
+
+Vĩnh Thành Bá phu nhân âm thầm cảm khái trong lòng, đáng tiếc a, vị Quốc công phu nhân này không có hứng thú với nữ nhi của bà ấy. Tuy bà ấy rất muốn leo lên cửa hôn sự này, nhưng cũng không phải là loại không biết xấu hổ.
+
+Mới nãy thấy vị Quốc công phu nhân trẻ tuổi này dường như có chút hứng thú với thứ nữ đó của phu nhân thân gia, trong đầu chợt lóe lên ý tưởng, nhớ tới gia thế vị nguyên phối đó của Từ nhị gia cũng không cao, nghĩ rằng Từ gia là một gia đình không quá coi trọng gia thế, cho nên mới nói nhiều mấy câu.
+
+Bây giờ nghĩ lại, dù Từ gia có không coi trọng gia thế đi chăng nữa cũng sẽ không bỏ qua đích nữ khắp Thịnh Kinh không chọn mà đi chọn một thứ nữ mọi mặt đều không có gì nổi bật.
+
+*
+
+Thưởng hoa yến kết thúc, Thẩm thị mang theo ba người hồi phủ.
+
+Chạng vạng, chính viện. Thẩm thị kể cho Ôn phụ nghe chuyện hôm nay ở Vĩnh Thành Bá phủ: "Ta nhớ không ra mình đã gặp vị Thái phu nhân đó ở chỗ nào, chỉ cảm thấy quen mắt lắm."
+
+Khuôn mặt của Ôn phụ thiên về nho nhã, giờ phút này lại nhíu chặt mày nói: "Phu gia họ Thái? Chẳng lẽ là Thái đại nhân vừa từ địa phương thăng chức chuyển tới kinh thành mấy tháng trước?"
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

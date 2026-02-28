@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 8 - Mẹ Kế Ở Cổ Đại Làm Cá Mặn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=8">Mẹ Kế Ở Cổ Đại Làm Cá Mặn</a> / 
+                <span id="chapterBreadcrumb">Chương 8</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 8</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=8" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 8;
+        const chapterId = 8;
+        const storyFolder = "me-ke-o-co-dai";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Đào Chi bưng trà vào phòng, vừa hay nghe được câu này của Ôn Diệp, liền bật cười: "Sao cô nương ga chồng lại giống như Hoàng Thượng tuyển phi vậy."
+
+Ôn Diệp khẽ liếc nàng ấy một cái, lặng lẽ thả lỏng bả vai cứng ngắc, nói với giọng không đứng đắn: "Đúng vậy, đến lúc đó Đào công công phải giúp ta nhìn cho kỹ đấy."
+
+Đào Chi đặt khay xuống, xấu hổ buồn bực: "cô nương lại khi dễ nô tỳ!"
+
+Vân Chi khẽ cong môi, quay đầu nói với Đào Chi: "Ai bảo muội nói chuyện cứ không chịu động não."
+
+Trong cái viện này, có ai nói lại cô nương của bọn họ đâu, bao nhiêu năm rồi, Đào Chi vẫn cái tật nhớ ăn không nhớ đánh như vậy.
+
+Đào Chi hu hừ, rót trà ra chén, sau đó đưa qua cho Ôn Diệp: "Nhưng mà cô nương, lần này phu nhân giống như thật sự quyết tâm tìm một phu gia để ga người đi đó"
+
+Giờ đây, Đào Chi bị Ôn Diệp trong sáng ngoài tối tẩy não nhiều năm nên đã không còn coi chuyện nữ tử phải ga chồng là chuyện đương nhiên nữa rồi.
+
+Ôn Diệp cúi đầu nhấp mấy ngụm cam trà, sáng nay nàng ăn không ít món ngon, lúc này có chút khát.
+
+Sau khi uống trà xong, nàng chậm rì rì nói: "Đúng vậy, cho nên đã đến lúc rồi."
+
+Đào Chi vẫn chưa lấy lại phản ứng: "Cái gì đến lúc rồi?"
+
+Vừa dứt lời, ngoài phòng truyền đến tiếng bước chân gấp gáp.
+
+Ôn Diệp vừa định nằm xuống ngủ bù, trước cửa đã nhiều thêm một bóng người.
+
+Không cần nghĩ cũng biết là vị di nương đó của nàng.
+
+Trạch viện Ôn gia được cải tạo từ ba tòa viện tử, cho nên rộng rãi khoáng đạt hơn rất nhiều trạch viên của kinh quan khác, cô nương trong phủ sau mười tuổi đều có tiểu viện của riêng mình.
+
+Đương nhiên ngoại trừ con vợ cả ra, viện tử mà bọn họ phải ở sau này thường đã được định trước khi vừa tròn tuổi.
+
+Trước mười tuổi, Ôn Diệp sống ở Khê Thúy viện với di nương.
+
+Về phần Hoành Vu viện này, Ôn Diệp đã ở được mười năm.
+
+Ôn Diệp thở dài, phất tay ra hiệu hai người Vân Chi và Đào Chi lui xuống trước.
+
+Vân Chi dời một đôn ghế mềm đến bên giường cho Thường di nương rồi mới đóng cửa lại rời đi.
+
+Thường di nương bước lên mấy bước, còn chưa ngồi xuống đã vội hỏi: "Phu nhân nói thế nào?"
+
+Cặp mắt sáng quắc từ đầu đến cuối đều nhìn Ôn Diệp chằm chằm, không chấp nhận bất cứ một chút có lệ nào.
+
+"Tất nhiên là như di nương mong muốn." Lúc này Ôn Diệp thật sự rất buồn ngủ, nàng giơ tay che miệng ngáp: "Mẫu thân nói mấy ngày nữa sẽ chọn ra phu gia cho nữ nhi."
+
+Thường di nương nghe xong liên đỏ hốc mắt, liên tục nói mấy tiếng "tốt", bà ấy giơ tay vuốt mái tóc mềm mại của Ôn Diệp: "Mới chớp mắt mà con đã lớn như vậy rồi."
+
+Ôn Diệp bình tĩnh đáp lại: "Dạ, ngày trước đã cực khổ cho di nương rồi."
+
+Không thể trách nàng bình tĩnh như vậy, từ ngày ba mối hôn sự của nàng đều thất bại, mỗi tháng Thường di nương sẽ nhắc lại lời này từ ba đến năm lần.
+
+Ôn Diệp đã nghe đến chết lặng, thật sự không thể cho ra phản ứng nào khác.
+
+Thường di nương nín khóc, vui vẻ cười nói: "Con là nữ nhi của ta, ta vốn nên chăm sóc con thật tốt, này đó có gì vất vả chứ."
+
+Cơn buồn ngủ bị quấy nhiễu, Ôn Diệp thở dài trong lòng, đôi mắt vốn dĩ sắp híp lại chỉ còn một đường lần nữa nâng lên, ngấn nước, thoạt nhìn cực kỳ đơn thuần.
+
+Ôn Diệp nhìn Thường thị đang mừng rỡ thay mình trước mắt, đôi mắt buồn ngủ bỗng trở nên rõ ràng hơn, đột ngột hỏi một câu: "Nếu con gả đi, sau này di nương đến Hoành Vu viện thì chỉ có thể đối mặt với hoa cỏ thôi, di nương có nỡ hay không?”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

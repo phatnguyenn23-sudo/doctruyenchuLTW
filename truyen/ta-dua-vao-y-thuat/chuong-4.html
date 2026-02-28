@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 4 - Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=11">Ta Dựa Vào Y Thuật Tung Hoành Tu Tiên Giới</a> / 
+                <span id="chapterBreadcrumb">Chương 4</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 4</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=11" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 11;
+        const chapterId = 4;
+        const storyFolder = "ta-dua-vao-y-thuat";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Ông ta trầm ngâm một lúc: “Đưa người đến Trừng Giới Đường, mời các trưởng lão phán quyết.”
+Trừng Giới Đường là nơi Thẩm gia dùng để thẩm vấn và trừng phạt những kẻ phạm lỗi, nằm ở nơi sâu nhất của nội viện Thẩm gia, ngày thường do một vài trưởng lão đức cao vọng trọng phụ trách.
+
+Lúc này Trừng Giới Đường rất náo nhiệt, không ít người Thẩm gia nghe tin liền rất tò mò, kéo nhau đến.
+
+Thẩm Dao Chu đứng giữa Trừng Giới Đường, thái độ rất bình tĩnh.
+
+Lang trung được mấy trưởng lão vây quanh, đang bắt mạch, lại gỡ băng gạc trên cổ Lăng Tân Nguyệt ra quan sát kỹ, mũi khâu trên vết thương đều đặn và khéo léo, nếu không phải khâu trên da người thì cũng có thể khen là mũi khâu đẹp.
+
+Đại trưởng lão tính tình nóng nảy, hỏi: “Rốt cuộc người thế nào rồi?”
+
+Lang trung ngày thường chỉ khám bệnh cho tiểu tư và nha hoàn, đối với tu sĩ như đại trưởng lão rất sợ hãi, vội vàng nói: “Bệnh nhân ngoài việc khí huyết hơi kém thì không có gì đáng ngại.”
+
+Mấy trưởng lão nhìn nhau, đều nhìn thấy sự kinh ngạc trong mắt đối phương.
+
+Ngay cả tu sĩ bị đ.â.m thủng cổ cũng chưa chắc có thể sống sót, huống chi là một người phàm!
+
+Nhưng Trương Quý thề thốt ông ta đã tận mắt nhìn thấy Thẩm Dao Chu c.ắ.t c.ổ Lăng Tân Nguyệt, sau đó dùng kim chỉ khâu lại.
+
+Điều này quả thực quá kinh thiên động địa!
+
+Một trưởng lão cau mày nói: “Pháp môn kỳ quái như vậy, chẳng lẽ là đi vào tà đạo, học theo quỷ tu sao! “
+
+Quỷ tu âm tà tàn nhẫn, ai nghe thấy cũng phải biến sắc.
+
+Một trưởng lão khác phản bác: “Quỷ tu âm lãnh đáng sợ, toàn thân tỏa ra oán khí, nào giống khí tức của nàng sạch sẽ như vậy, huống chi quỷ tu sao có thể cứu người?”
+
+Câu nói cuối cùng khiến mọi người đều im lặng.
+
+Lăng Tân Nguyệt vừa tỉnh lại, tuy còn hơi yếu nhưng thần trí đã tỉnh táo, hồn phách không bị tổn hại.
+
+Đại trưởng lão vuốt cằm, cũng do dự không quyết.
+
+Đúng lúc này, đám người bên ngoài Trừng Giới Đường truyền đến vài tiếng xôn xao, sau đó im lặng như tờ, xoẹt một tiếng nhường ra một lối đi, người đến đi vào Trừng Giới Đường, nhiệt độ dường như cũng giảm xuống vài độ.
+
+Hắn mặc trường sam màu trăng nhạt, trong lòng bàn tay nắm một chiếc quạt xếp khép lại, tựa như công tử nhà giàu nho nhã bước ra từ bức họa cổ, hắn tuấn tú xinh đẹp nhưng từ cằm đến cổ lại có một vết bỏng lớn dữ tợn, đối lập với làn da trắng nõn càng thêm phần kinh tâm động phách.
+
+Hắn chính là lục công tử Thẩm gia Thẩm Túy An, nghe nói tu vi của hắn rất cao nhưng tính tình cổ quái, thủ đoạn tàn nhẫn, hành sự ngang ngược không kém gì ma tu.
+
+Đại trưởng lão cau mày: “Lục công tử, sao ngươi lại đến đây?”
+
+Thẩm Túy An cũng không khách sáo, đi thẳng vào vấn đề: “Ta nghe nói nhà có chuyện lớn, có người bị đ.â.m thủng cổ bằng trâm đồng mà không chết?”
+
+Đại trưởng lão không biết hắn có ý gì, đành kể lại mọi chuyện.
+
+Thẩm Túy An nhìn về phía Thẩm Dao Chu, thấy đối phương không hề né tránh còn nhìn thẳng vào hắn, không khỏi cau mày: “Là ngươi?”
+
+Thẩm Dao Chu: “Là ta.”
+
+Thẩm Túy An: “Quỷ tu ai cũng có thể giết, nhưng nếu là trẻ nhỏ không hiểu chuyện đi vào tà đạo, ngươi thay chúng ta dẫn dụ quỷ tu thực sự ra thì cũng không phải không thể lập công chuộc tội.”
+
+Thẩm Dao Chu gật đầu, vẻ mặt thành khẩn: “Ngươi nói đúng.”
+
+Thẩm Túy An: “?”
+
+“Nhưng chuyện này có liên quan gì đến ta?” Thẩm Dao Chu nói: “Ta là y tu mà.”
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>

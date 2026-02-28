@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 18 - Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Đọc Truyện Chữ</h1>
+            <p>Kho truyện hay - Cập nhật mỗi ngày</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../../index.html" class="nav-link">Trang Chủ</a></li>
+                <li><a href="../../index.html#hot" class="nav-link">Truyện Hot</a></li>
+                <li><a href="../../index.html#categories" class="nav-link">Thể Loại</a></li>
+                <li><a href="../../about.html" class="nav-link">Giới Thiệu</a></li>
+                <li><a href="../../bookmarks.html" class="nav-link">❤️ Đã Đánh Dấu</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Trang chủ</a> / 
+                <a href="../../story.html?id=6">Cẩm Nang Sinh Tồn Của Kẻ Mê Ăn Ở Cổ Đại</a> / 
+                <span id="chapterBreadcrumb">Chương 18</span>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" id="prevBtn" onclick="goToPrevChapter()">← Chương Trước</button>
+                <select class="chapter-select" id="chapterSelect" onchange="goToChapter(this.value)"></select>
+                <button class="btn-nav" id="nextBtn" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+
+            <div class="chapter-content">
+                <h1 class="chapter-title" id="chapterTitle">Chương 18</h1>
+                <div class="chapter-info">
+                    <span>Cập nhật: <span id="chapterDate"></span></span>
+                </div>
+                <div class="chapter-text" id="chapterText"></div>
+            </div>
+
+            <div class="chapter-nav">
+                <button class="btn-nav" onclick="goToPrevChapter()">← Chương Trước</button>
+                <a href="../../story.html?id=6" class="btn-nav">Danh Sách Chương</a>
+                <button class="btn-nav" onclick="goToNextChapter()">Chương Sau →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Đọc Truyện Chữ. Tất cả các quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <script src="../../data/storyData.js"></script>
+    <script>
+        const storyId = 6;
+        const chapterId = 18;
+        const storyFolder = "cam-nang-sinh-ton";
+
+        function loadChapter() {
+            const story = storyData[storyId];
+            if (!story) {
+                alert('Không tìm thấy truyện!');
+                window.location.href = '../../index.html';
+                return;
+            }
+
+            const chapter = story.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương này!');
+                window.location.href = '../../story.html?id=' + storyId;
+                return;
+            }
+
+            document.title = `${chapter.title} - ${story.title}`;
+            document.getElementById('chapterTitle').textContent = chapter.title;
+            document.getElementById('chapterBreadcrumb').textContent = chapter.title;
+            document.getElementById('chapterDate').textContent = chapter.date;
+
+            const content = `
+Tạ Diệp còn muốn hỏi thêm, thấy sắc mặt Từ thị không tốt liền ngậm miệng, mơ hồ đuổi theo ra ngoài.
+
+Một bên khác, Khương Thư Yểu nhìn hai đứa trẻ một béo một gầy, nghi hoặc: “Sao hai đứa lại đến đây?”
+
+A Chiêu nói chuyện như một người lớn: “Tam thẩm không hoan nghênh chúng con sao?”
+
+A Diệu tay cầm một ống tre, cũng gật đầu theo.
+
+Khương Thư Yểu rất hợp với trẻ con, nghe vậy cười nói: “Không phải là con đến ăn chực đấy chứ?”
+
+A Chiêu cười hì hì.
+
+Nàng nhìn sang ống tre trong tay A Diệu: “Đây là gì vậy?”
+
+A Chiêu trả lời thay đệ đệ: “Sữa bò ạ, đại phu nói uống thường xuyên có thể tăng cường sức khỏe.”
+
+“Ừm.” A Diệu gật đầu, mở nắp tre ra, nhấp một ngụm, khuôn mặt nhỏ nhăn lại, rồi lại đậy nắp lại.
+
+“Sao không uống nữa?” Khương Thư Yểu thấy vậy hỏi.
+
+Lần này A Diệu tự mình lên tiếng, giọng nhỏ như tiếng muỗi, chậm rãi nói: “Khó uống.”
+
+Tiểu hài tử thấp, ngẩng đầu nhìn Khương Thư Yểu, đôi mắt to đen trắng rõ ràng long lanh, Khương Thư Yểu trong nháy mắt bị đánh trúng, trong lòng làm dáng Tây Thi ôm tim: “Vậy tam thẩm làm cho con món tráng miệng bằng sữa bò được không?”
+
+Nàng nhận lấy ống tre, mở ra ngửi một chút, quả thực mùi tanh của sữa bò hơi nặng.
+
+Dẫn hai đứa trẻ vào bếp, Khương Thư Yểu dùng hạnh nhân và trà hoa nhài đun nóng sữa bò để khử mùi tanh trước, sau đó để sữa nguội, nhân lúc này xử lý lòng trắng trứng.
+
+Trong lúc nàng đang bận rộn làm sữa chua hai lớp ở đây, Tạ Diệp đã chạy đến Thính Phong viện, hắn ta và Khương Thư Yểu cùng tuổi, nên tránh hiềm nghi, liền bảo người hầu dẫn mình đến thư phòng của Tạ Tuân.
+
+Tạ Tuân nghe hắn ta nói mục đích đến, chợt nghĩ đến món bún qua cầu hôm đó, ma xui quỷ khiến nhìn lên trời để xem có phải đã đến giờ ăn hay không.
+
+“Tam thúc?” Tạ Diệp gọi một tiếng để hắn hoàn hồn.
+
+Sắc mặt Tạ Tuân không đổi: “Ta đi xem xem bọn họ có ở trong viện của nàng hay không.”
+
+Tạ Diệp có chút đỏ mặt, trẻ con muốn tìm Khương Thư Yểu chơi, bọn họ cứ nhất quyết gọi bọn trẻ về, đây là thể hiện sự ghét bỏ Khương Thư Yểu ra mặt.
+
+Hắn ta nhìn lên mặt Tạ Tuân, thấy biểu cảm của hắn không thay đổi, lại thở phào nhẹ nhõm, mặc dù nàng là thê tử của tam thúc, nhưng có lẽ tam thúc còn ghét bỏ và tức giận Khương Thư Yểu hơn bọn họ.
+
+Tạ Diệp đi theo Tạ Tuân ra ngoài, đến ngoài tiểu viện thì dừng lại, hắn ta không muốn gặp tam thẩm này…
+
+Tạ Tuân không nói gì, bước vào tiểu viện đi thẳng đến nhà bếp nhỏ.
+
+Quả nhiên, thấy ba người trong nhà bếp nhỏ.
+
+Hina
+
+Sữa chua hai lớp vừa mới ra lò, Khương Thư Yểu bưng bát sứ ra khỏi nồi, nóng đến mức sờ sờ vành tai, liếc mắt thấy một bóng người ở cửa bếp, quay đầu lại liền thấy Tạ Tuân, giật mình hoảng hốt.
+
+“Sao chàng lại đến đây?” Nàng hỏi.
+
+“Ta đến tìm A Chiêu A Diệu.” Tạ Tuân đáp.
+
+A Diệu A Chiêu bị gọi tên, chỉ quay đầu nhìn hắn một cái, gọi một tiếng tam thúc, rồi lại quay đầu nhìn chằm chằm vào sữa chua hai lớp.
+
+“Tam thẩm, có thể ăn được chưa ạ?” Tạ Chiêu cầm thìa, háo hức muốn thử.
+
+Khương Thư Yểu ngăn nó lại: “Đây là làm cho A Diệu, con chỉ nếm thử một chút thôi.”
+
+Tạ Chiêu bĩu môi, nhưng vẫn không phản bác.
+
+Tạ Diệu dùng mép thìa chạm nhẹ vào sữa chua hai lớp, lớp sữa mềm mại đàn hồi lắc lư qua lại, kết cấu kỳ diệu khiến nó hơi mở to mắt: “Ơ?”
+
+Nó hơi dùng sức, lớp sữa vỡ ra, múc một thìa sữa đông trắng nõn cho vào miệng.
+
+Tan ngay trong miệng, sữa thơm nồng, răng chạm nhẹ đã vỡ, trơn tuột trôi xuống cổ họng.
+
+“Vị thế nào?” Tạ Chiêu tò mò hỏi.
+
+Trong miệng Tạ Diệu vẫn còn lưu lại hương sữa nhàn nhạt, nó mím môi, chớp chớp mắt to gật đầu.
+
+Đáng yêu quá.
+
+Khương Thư Yểu chống cằm nhìn nó, cuối cùng cũng hiểu được tâm trạng của những người lớn tuổi khi cho trẻ con ăn: “Bây giờ ăn cái này chưa phải là mùa tốt nhất, phải đợi đến mùa hè, sữa chua hai lớp ướp lạnh rưới lên trên sốt xoài hoặc sốt dâu tằm, giải nhiệt mùa hè…”
+🔥 ƯU ĐÃI HOT
+Xem ngay
+
+“Sốt xoài là gì ạ?”
+
+“Ờ… cái này không quan trọng.”
+
+Một hỏi một đáp, hòa thuận vui vẻ, hoàn toàn không để ý đến Tạ Tuân đang đứng ở cửa.
+`;
+
+            const formatted = content
+                .trim()
+                .split(/\n\s*\n/)   
+                .map(p => `<p>${p.trim()}</p>`)
+                .join("");
+
+            document.getElementById('chapterText').innerHTML = formatted;
+            createChapterSelect();
+            updateNavigationButtons();
+        }
+
+        function createChapterSelect() {
+            const story = storyData[storyId];
+            const select = document.getElementById('chapterSelect');
+            select.innerHTML = story.chapters.map(c => 
+                `<option value="${c.id}" ${c.id === chapterId ? 'selected' : ''}>Chương ${c.id}</option>`
+            ).join('');
+        }
+
+        function updateNavigationButtons() {
+            const story = storyData[storyId];
+            document.getElementById('prevBtn').disabled = (chapterId <= 1);
+            document.getElementById('nextBtn').disabled = (chapterId >= story.chapters.length);
+        }
+
+        function goToChapter(id) {
+            window.location.href = `chuong-${id}.html`;
+        }
+
+        function goToPrevChapter() {
+            if (chapterId > 1) {
+                window.location.href = `chuong-${chapterId - 1}.html`;
+            }
+        }
+
+        function goToNextChapter() {
+            const story = storyData[storyId];
+            if (chapterId < story.chapters.length) {
+                window.location.href = `chuong-${chapterId + 1}.html`;
+            }
+        }
+
+        window.onload = loadChapter;
+    </script>
+</body>
+</html>
